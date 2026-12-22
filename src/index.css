@@ -202,3 +202,28 @@
       -2.6em 0em 0 0em rgba(255, 255, 255, 0.7), -1.8em -1.8em 0 0em #ffffff;
   }
 }
+
+/* Outlined, gradient-faded text for the rotating role in the hero */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(94, 234, 212, 0.85);
+  background: linear-gradient(to bottom, rgba(94, 234, 212, 0.9), rgba(94, 234, 212, 0.05));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Fine grid behind the project icons */
+.project-grid {
+  position: relative;
+}
+.project-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+}
+
