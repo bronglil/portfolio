@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { styles } from "../styles";
-import { navLinks } from "../constants";
+import { navLinks, CV_URL } from "../constants";
 import { logo, menu, close } from "../assets";
 
 const Navbar = () => {
@@ -11,86 +10,99 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Highlight the link of the section currently on screen.
+  useEffect(() => {
+    const targets = navLinks
+      .map((n) => document.getElementById(n.id))
+      .filter(Boolean);
+    if (!targets.length || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    targets.forEach((t) => observer.observe(t));
+    return () => observer.disconnect();
+  }, []);
+
+  const linkClass = (id) =>
+    `${active === id ? "text-white" : "text-secondary"} hover:text-white transition-colors`;
 
   return (
     <nav
-      className={`${
-        styles.paddingX
-      } w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? "bg-primary" : "bg-transparent"
+      className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-30 transition-colors ${
+        scrolled ? "bg-primary/90 backdrop-blur border-b border-white/5" : "bg-transparent"
       }`}
     >
-      <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
-        <Link
-          to='/'
-          className='flex items-center gap-2'
+      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
+        <a
+          href="#top"
+          className="flex items-center gap-2"
           onClick={() => {
             setActive("");
             window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt='logo' className='w-9 h-9 object-contain' />
-          <p className='text-white text-[18px] font-bold cursor-pointer flex '>
-            Sajid &nbsp;
-            <span className='sm:block hidden'> | (lil-brong)</span>
+          <img src={logo} alt="" className="w-9 h-9 object-contain" />
+          <p className="text-white text-[18px] font-bold">
+            Sajid
+            <span className="xl:inline hidden text-secondary font-medium">
+              {" "}
+              · Software &amp; AI Engineer
+            </span>
           </p>
-        </Link>
+        </a>
 
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
+        <ul className="list-none hidden lg:flex flex-row items-center gap-6 xl:gap-7">
           {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(nav.title)}
-            >
+            <li key={nav.id} className={`${linkClass(nav.id)} text-[16px] font-medium`}>
               <a href={`#${nav.id}`}>{nav.title}</a>
             </li>
           ))}
+          <li>
+            <a href={CV_URL} download="Sajid_CV.pdf" className={`${styles.btnPrimary} !px-4 !py-2 text-[15px]`}>
+              Download CV
+            </a>
+          </li>
         </ul>
 
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
-            src={toggle ? close : menu}
-            alt='menu'
-            className='w-[28px] h-[28px] object-contain'
+        <div className="lg:hidden flex flex-1 justify-end items-center">
+          <button
+            type="button"
+            aria-label={toggle ? "Close menu" : "Open menu"}
+            aria-expanded={toggle}
             onClick={() => setToggle(!toggle)}
-          />
+          >
+            <img src={toggle ? close : menu} alt="" className="w-[28px] h-[28px] object-contain" />
+          </button>
 
           <div
             className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
+              toggle ? "flex" : "hidden"
+            } p-6 bg-tertiary border border-white/10 absolute top-16 right-0 mx-4 my-2 min-w-[200px] z-10 rounded-xl shadow-card`}
           >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
+            <ul className="list-none flex justify-end items-start flex-1 flex-col gap-4">
               {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? "text-white" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
+                <li key={nav.id} className={`${linkClass(nav.id)} font-medium text-[16px]`}>
+                  <a href={`#${nav.id}`} onClick={() => setToggle(false)}>
+                    {nav.title}
+                  </a>
                 </li>
               ))}
+              <li>
+                <a href={CV_URL} download="Sajid_CV.pdf" className={`${styles.btnPrimary} !px-4 !py-2 text-[15px]`}>
+                  Download CV
+                </a>
+              </li>
             </ul>
           </div>
         </div>

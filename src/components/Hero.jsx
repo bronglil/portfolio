@@ -1,52 +1,183 @@
-import { motion } from "framer-motion";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 import { styles } from "../styles";
-import { ComputersCanvas } from "./canvas";
+import { profile, CV_URL, experiences } from "../constants";
+
+const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
+const STOPS = experiences.map((e) => e.location);
+import { sajid } from "../assets";
+import { GithubIcon, LinkedinIcon, MailIcon, FileIcon, ArrowIcon, DownloadIcon } from "./icons";
+
+const ROLES = ["AI Engineer", "GIS Developer", "Full-Stack Developer"];
+
+const socials = [
+  { label: "GitHub", href: profile.github, Icon: GithubIcon },
+  { label: "LinkedIn", href: profile.linkedin, Icon: LinkedinIcon },
+  { label: "Email", href: `mailto:${profile.email}`, Icon: MailIcon },
+  { label: "CV", href: CV_URL, Icon: FileIcon },
+];
+
+// Cycles through the roles, like a slow rolodex.
+const RoleRotator = () => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % ROLES.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  const [first, ...rest] = ROLES[i].split(" ");
+  return (
+    <span className="relative block h-[2.2em] overflow-hidden" aria-live="polite">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={ROLES[i]}
+          initial={{ y: "100%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-100%", opacity: 0 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="absolute inset-0 whitespace-nowrap"
+        >
+          <span className="block text-outline">{first}</span>
+          <span className="block text-white">{rest.join(" ")}</span>
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+};
 
 const Hero = () => {
+  // Portrait tilts towards the mouse for a light 3D feel.
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 120, damping: 18 });
+  const rotX = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 120, damping: 18 });
+  const glowX = useSpring(useTransform(mx, [-0.5, 0.5], [-30, 30]), { stiffness: 80, damping: 20 });
+
+  const onMove = (e) => {
+    mx.set(e.clientX / window.innerWidth - 0.5);
+    my.set(e.clientY / window.innerHeight - 0.5);
+  };
+
   return (
-    <section className={`relative w-full h-screen mx-auto`}>
-      <div
-        className={`absolute inset-0 top-[120px]  max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
-      >
-        <div className="flex flex-col justify-center items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-[#915EFF]" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient" />
-        </div>
+    <section
+      id="top"
+      onMouseMove={onMove}
+      className="relative w-full min-h-[100svh] overflow-hidden"
+    >
+      {/* Background glows */}
+      <div className="pointer-events-none absolute -top-40 -left-40 w-[420px] h-[420px] rounded-full bg-[#915EFF]/20 blur-[120px]" />
+      <div className="pointer-events-none absolute top-1/3 -right-40 w-[380px] h-[380px] rounded-full bg-teal-400/15 blur-[120px]" />
+      <motion.div
+        aria-hidden
+        animate={{ y: [0, -18, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute top-[22%] right-[12%] w-10 h-10 rounded-full bg-[#d8b4fe] shadow-[0_0_40px_10px_rgba(216,180,254,0.45)] hidden md:block"
+      />
 
-        <div>
-           <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className="text-[#915EFF]">Sajid</span>
+      <div className={`relative max-w-7xl mx-auto ${styles.paddingX} min-h-[100svh] pt-28 md:pt-0 flex flex-col md:flex-row md:items-center`}>
+        {/* Left: name */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="relative z-20 md:w-[32%] md:pl-10"
+        >
+          <p className="text-teal-300 text-[20px] sm:text-[26px] tracking-wide">Hello! I'm</p>
+          <h1 className="text-white font-semibold uppercase tracking-[0.04em] leading-[0.95] text-[56px] sm:text-[80px] lg:text-[96px]">
+            {profile.name}
           </h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I am a full-stack developer specializing in creating immersive,
-            <br className="sm:block hidden" />
-            user interfaces and web applications. With expertise in front-end
-            and back-end development, I deliver engaging and interactive digital
-            experiences
-          </p> 
-        </div>
-      </div>
-
-      <ComputersCanvas />
-
-      <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
-        <a href="#about">
-          <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className="w-3 h-3 rounded-full bg-secondary mb-1"
-            />
+          <p className="md:hidden mt-2 text-white text-[20px] font-semibold">{profile.role}</p>
+          <p className="mt-4 text-secondary text-[15px] sm:text-[16px] leading-[26px] max-w-sm">
+            {profile.tagline}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={CV_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary}>
+              View CV <ArrowIcon />
+            </a>
+            <a href={CV_URL} download="Sajid_CV.pdf" className={styles.btnGhost}>
+              <DownloadIcon /> Download
+            </a>
           </div>
-        </a>
+          <p className="mt-5 inline-flex items-center gap-2 text-[13px] text-white-100/80">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            Open to opportunities · {profile.location}
+          </p>
+        </motion.div>
+
+        {/* Centre: portrait */}
+        <div className="relative z-10 flex-1 flex justify-center items-end self-stretch md:absolute md:inset-x-0 md:bottom-0 md:top-24 pointer-events-none mt-8 md:mt-0">
+          <motion.div
+            style={{ x: glowX }}
+            className="absolute bottom-[6%] w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] rounded-full bg-teal-400/30 blur-[90px]"
+          />
+          {/* Spinning globe behind the portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 0.75, scale: 1 }}
+            transition={{ duration: 1.4, ease: "easeOut", delay: 0.3 }}
+            className="absolute bottom-[4%] md:bottom-[10%] w-[82vw] h-[82vw] max-w-[380px] max-h-[380px] sm:max-w-[520px] sm:max-h-[520px] md:w-[48vw] md:h-[48vw] md:max-w-[640px] md:max-h-[640px]"
+          >
+            <Suspense fallback={null}>
+              <JourneyGlobe stops={STOPS} spin />
+            </Suspense>
+          </motion.div>
+          <motion.div
+            style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 900 }}
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: "easeOut", delay: 0.15 }}
+            className="relative h-[44svh] sm:h-[54svh] md:h-[66svh] max-h-[640px] max-w-[86vw] md:max-w-[34vw] aspect-[579/659]"
+          >
+            <img
+              src={sajid}
+              alt="Portrait of Sajid"
+              className="w-full h-full object-contain object-bottom drop-shadow-[0_0_35px_rgba(45,212,191,0.35)]"
+              draggable={false}
+            />
+            <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-primary to-transparent" />
+          </motion.div>
+        </div>
+
+        {/* Right: role */}
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
+          className="relative z-20 hidden md:block md:ml-auto md:w-[30%] md:pl-6"
+        >
+          <p className="text-teal-300 text-[24px] tracking-wide">Software &amp;</p>
+          <div className="font-bold uppercase text-[30px] lg:text-[38px] xl:text-[54px] leading-[1.1]">
+            <RoleRotator />
+          </div>
+          <p className="mt-3 text-secondary text-[15px]">MSc AI &amp; IoT · École des Mines</p>
+        </motion.div>
       </div>
+
+      {/* Socials, vertical on the left like the reference */}
+      <ul className="absolute left-6 bottom-10 z-20 hidden md:flex flex-col gap-6">
+        {socials.map(({ label, href, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              target={href.startsWith("http") || href.endsWith(".pdf") ? "_blank" : undefined}
+              rel="noreferrer"
+              aria-label={label}
+              className="text-white/70 hover:text-teal-300 transition-colors"
+            >
+              <Icon />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href={CV_URL}
+        target="_blank"
+        rel="noreferrer"
+        className="absolute right-8 bottom-10 z-20 hidden md:inline-flex items-center gap-2 text-white/50 hover:text-white tracking-[0.3em] text-[14px] transition-colors"
+      >
+        RESUME <FileIcon width={16} height={16} />
+      </a>
     </section>
   );
 };

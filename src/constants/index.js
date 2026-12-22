@@ -1,340 +1,319 @@
-import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  docker,
-  threejs,
-  uConnect,
-  invyce,
-  envoy,
-  gilgitappFE,
-  invyceFE,
-  envoyFE,
-  infinitywebFE,
-  hackathonFE,
-  landaFE,
-  github,
-  Twitter,
-  Linkedin,
-} from "../assets";
+import { uConnect, envoy, envoyFE, invyceFE, hackathonFE } from "../assets";
+
+// Everything on the site comes from this file, so updating the CV means
+// updating this file (and replacing public/Sajid_CV.pdf).
+
+export const CV_URL = "/Sajid_CV.pdf";
+
+
+export const profile = {
+  name: "Sajid",
+  role: "Software & AI Engineer",
+  location: "Dinan, Brittany, France",
+  email: "sajidbrong@gmail.com",
+  github: "https://github.com/bronglil",
+  linkedin: "https://www.linkedin.com/in/lilbrong/",
+  tagline:
+    "I build computer-vision tools, GIS software and full-stack web platforms, with a Master's in AI and IoT from École des Mines.",
+  summary: [
+    "I have completed my Master's in Cyber-Physical Social Systems (AI and IoT) at École des Mines, Saint-Étienne, with strong expertise in software development, machine learning, deep learning, semantic web technologies, knowledge graph modelling and multi-agent systems.",
+    "Today I build GIS and computer-vision tools for UK traffic management at MHTC. Before that I spent four years shipping React and TypeScript products, including electric car booking platforms used across 20+ US states.",
+    "I am looking for real-world and research-oriented projects at the intersection of artificial intelligence, IoT, metadata integration and data-driven system design.",
+  ],
+};
 
 export const navLinks = [
+  { id: "about", title: "About" },
+  { id: "work", title: "Experience" },
+  { id: "education", title: "Education" },
+  { id: "projects", title: "Projects" },
+  { id: "skills", title: "Skills" },
+  { id: "contact", title: "Contact" },
+];
+
+export const stats = [
+  { value: "4+", label: "years building software" },
+  { value: "89%", label: "vehicle counting accuracy" },
+  { value: "20+", label: "US states on Envoy Mobility" },
+  { value: "1st", label: "GB Tech Hackathon" },
+];
+
+export const services = [
   {
-    id: "about",
-    title: "About",
+    title: "AI & Computer Vision",
+    text: "YOLO detection, tracking and custom-trained classifiers, PyTorch and TensorFlow.",
+    icon: "vision",
   },
   {
-    id: "work",
-    title: "Work",
+    title: "GIS Development",
+    text: "QGIS plugins with Python and PyQt, PostGIS workflows, D-TRO for UK councils.",
+    icon: "map",
   },
   {
-    id: "contact",
-    title: "Contact",
+    title: "Full-Stack Web",
+    text: "React, TypeScript, Node and Spring Boot, with Stripe payments and REST APIs.",
+    icon: "code",
+  },
+  {
+    title: "Cloud, IoT & Data",
+    text: "AWS pipelines, Docker, MQTT and ESP32, knowledge graphs with RDF and SPARQL.",
+    icon: "cloud",
   },
 ];
 
-const services = [
+export const experiences = [
   {
-    title: "Front End Developer",
-    icon: web,
-  },
-  {
-    title: "React Native Developer",
-    icon: mobile,
-  },
-  {
-    title: "Full Stack Developer",
-    icon: backend,
-  },
-];
-
-const technologies = [
-  {
-    name: "HTML 5",
-    icon: html,
-  },
-  {
-    name: "CSS 3",
-    icon: css,
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "Three JS",
-    icon: threejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
-  },
-];
-
-const workFlow = [
-  {
-    name: "Github",
-    icon: github,
-    link: "https://github.com/bronglil",
-  },
-  {
-    name: "Linkedin",
-    icon: Linkedin,
-    link: "https://www.linkedin.com/in/lilbrong/",
-  },
-  {
-    name: "Twitter",
-    icon: Twitter,
-    link: "https://twitter.com/bronglil",
-  },
-];
-
-const experiences = [
-  {
-    title: "Javascript Developer",
-    company_name: "uConnect Technologies",
-    icon: uConnect,
-    iconBg: "#E6DEDD",
-    date: "March 2018 - Dec 2021",
+    title: "Software Engineer (GIS / QGIS Development)",
+    company_name: "MHTC",
+    place: "Saint-Hélen, France · On-site",
+    initials: "MH",
+    iconBg: "#0f766e",
+    date: "03/2026 – Present",
+    location: { city: "Saint-Hélen", country: "France", flag: "🇫🇷", countryId: "250", lat: 48.47, lon: -1.96 },
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      ["D-TRO Parking Survey Plugin", "built a QGIS plugin that enables parking surveys for Digital Traffic Regulation Orders (D-TRO) in the United Kingdom."],
+      ["Pedestrian & Vehicle Counting Tool", "built an in-house application using YOLO, custom-trained for LGV and OGV goods vehicles, to count pedestrians, cars, goods vehicles, motorcycles and pedal cycles with 89% accuracy."],
+      ["QGIS Plugin Development", "developed and maintained QGIS plugins with Python and PyQt, compatible across multiple QGIS and Qt versions."],
+      ["Containerised GIS Environments", "built Docker-based GIS environments and managed geospatial data workflows with PostgreSQL/PostGIS."],
+      ["Open-Source GIS Tools", "extended and optimised open-source GIS tools for transport management, automating spatial data processing and analysis."],
     ],
   },
   {
-    title: "React.js Developer",
-    company_name: "Invyce",
-    icon: invyce,
-    iconBg: "#383E56",
-    date: "Jan 2022 - Nov 2022",
-    points: [
-      "Building and sustaining web apps with React.js and associated technologies.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "I collaborated closely with designers to optimize the user experience and utilized the latest front-end development technologies and best practices to consistently deliver high-quality products. ",
-      "I also debugged and troubleshot web applications and websites to maintain their functionality, while ensuring that documentation was kept up-to-date.",
-    ],
-  },
-  {
-    title: "Full stack Developer",
-    company_name: "Envoy/Blink",
+    title: "Software Engineer",
+    company_name: "Envoy Technologies (Envoy Mobility)",
+    place: "Remote · California",
     icon: envoy,
     iconBg: "#383E56",
-    date: "Jan 2023 - Present",
+    date: "12/2022 – 04/2025",
+    location: { city: "California (remote)", country: "United States", flag: "🇺🇸", countryId: "840", lat: 34.05, lon: -118.24 },
     points: [
-      "my primary responsibility is to design, develop, and implement web-based applications using the language. This involves a wide range of tasks, starting with understanding the requirements of the client and comprehending their needs.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "I also collaborate with other developers and stakeholders in the project to ensure that the final product meets all the necessary standards and requirements.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      ["Booking Platforms", "developed two electric car booking platforms with React and TypeScript: Envoy Mobility (20+ US states) and Blink Mobility (California), where users book, drive and pay by time."],
+      ["Pricing & Subscriptions", "added user subscriptions and location-based pricing, with hourly and monthly packages for each location."],
+      ["User Verification", "worked on driving licence verification before users are registered."],
+      ["Payment & Vehicle Integration", "integrated Stripe for online payments and INVERS for vehicle automation such as remote ignition control."],
+      ["INVERS Logic Optimisation", "made vehicle commands faster and more reliable during bookings."],
+      ["Agile Teamwork", "worked with 8 developers and 2 QA using Agile, documenting architecture and processes in Atlassian."],
+    ],
+  },
+  {
+    title: "Front End Developer",
+    company_name: "Uconnect Technologies",
+    place: "Gilgit, Pakistan",
+    icon: uConnect,
+    iconBg: "#E6DEDD",
+    date: "07/2021 – 11/2022",
+    location: { city: "Gilgit", country: "Pakistan", flag: "🇵🇰", countryId: "586", lat: 35.92, lon: 74.31 },
+    points: [
+      ["AI Accounting & Banking Software", "worked on an AI-based accounting application and banking software used by 100+ small local banking societies in Gilgit-Baltistan."],
+      ["Front End & Data Fetching", "built the accounting platform with React and REST APIs, using React Query and Context API for faster, cached data loading."],
+      ["Team Mentoring", "managed a small team of interns with technical guidance and code reviews."],
+      ["Scrum Delivery", "planned sprints, tracked progress and delivered features on schedule within the Scrum lifecycle."],
     ],
   },
 ];
 
-const testimonials = [
+export const education = [
   {
-    testimonial:
-      "We extend our heartfelt congratulations to the brilliant team who emerged victorious at the GB-Tech Hackathon 1! Your exceptional skills, innovative thinking, and relentless determination have propelled you to the top spot among fierce competitors",
-    name: "",
-    designation: "",
-    company: "",
-    image: hackathonFE,
+    degree: "M2 – Artificial Intelligence and Internet of Things",
+    school: "Université Jean Monnet & École des Mines, Saint-Étienne, France",
+    date: "09/2025 – 07/2026",
+    courses: "Digital Twins, Semantic Web, Multi-Agent Communication, Cyber Security, Cloud Computing",
   },
-  // {
-  //   testimonial:
-  //     "I've never met a web developer who truly cares about their clients' success like Rick does.",
-  //   name: "Chris Brown",
-  //   designation: "COO",
-  //   company: "DEF Corp",
-  //   image: "https://randomuser.me/api/portraits/men/5.jpg",
-  // },
-  // {
-  //   testimonial:
-  //     "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-  //   name: "Lisa Wang",
-  //   designation: "CTO",
-  //   company: "456 Enterprises",
-  //   image: "https://randomuser.me/api/portraits/women/6.jpg",
-  // },
+  {
+    degree: "M1 – Artificial Intelligence and Internet of Things",
+    school: "Université Jean Monnet & École des Mines, Saint-Étienne, France",
+    date: "09/2024 – 07/2025",
+    courses: "Machine Learning, Statistics and Data Mining, Algorithms, Artificial Intelligence, WoT, IoT",
+  },
+  {
+    degree: "Bachelor of Science – Computer Science",
+    school: "Institute of Management Sciences (IMS), Peshawar, Pakistan",
+    date: "09/2016 – 07/2020",
+    courses: "Data Structures and Algorithms, Machine Learning, Databases, Software Engineering, Computer Networks",
+  },
 ];
 
-const projects = [
+// Projects with an `image` show it; the rest get a tinted header with a line icon.
+// `kind` drives the Work / Research filter on the site.
+export const projects = [
   {
-    name: "Gilgit App",
+    name: "Pedestrian & Vehicle Counting Tool",
+    kind: "work",
+    context: "MHTC · 2026",
     description:
-      "It is the ultimate online marketplace for local buying and selling! Explore a vast array of items, ranging from cars and mobile phones to laptops, electronics, plots, and residences. With Gilgit App, the possibilities are endless, all at your fingertips. Experience a seamless trading platform like never before.",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "react native",
-        color: "green-text-gradient",
-      },
-      {
-        name: "react query",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Redux/Redux thunk",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: gilgitappFE,
-    source_code_link: "http://gilgit.app/",
+      "In-house app that counts pedestrians, cars, goods vehicles, motorcycles and pedal cycles from survey video, with YOLO custom-trained for UK LGV and OGV classes. 89% accuracy.",
+    tags: ["YOLO", "Python", "object detection", "Docker"],
+    icon: "car",
+    accent: "emerald",
+  },
+  {
+    name: "D-TRO Parking Survey Plugin",
+    kind: "work",
+    context: "MHTC · 2026",
+    description:
+      "QGIS plugin that lets surveyors carry out parking surveys for Digital Traffic Regulation Orders (D-TRO) in the United Kingdom.",
+    tags: ["QGIS", "PyQt", "PostGIS"],
+    icon: "parking",
+    accent: "sky",
+  },
+  {
+    name: "Knowledge Graphs with LLMs for Industry 4.0/5.0",
+    kind: "research",
+    context: "Master 2 R&D project · 2025–26",
+    description:
+      "Combining large language models and knowledge graphs for semantic interoperability in smart manufacturing.",
+    tags: ["LLMs", "knowledge graphs", "semantic web"],
+    icon: "llm",
+    accent: "violet",
+  },
+  {
+    name: "Knowledge Graph from Tolkien Gateway",
+    kind: "research",
+    context: "École des Mines · 2025–26",
+    description:
+      "RDF knowledge graph extracted from a MediaWiki source (entities, infoboxes, links), with a schema.org-aligned vocabulary, SHACL validation, multilingual labels, and a SPARQL endpoint with a Linked Data interface.",
+    tags: ["RDF", "SHACL", "SPARQL", "OWL"],
+    icon: "graph",
+    accent: "amber",
+  },
+  {
+    name: "Multi-Agent Skateboard Assembly",
+    kind: "research",
+    context: "École des Mines · 2025–26",
+    description:
+      "JaCaMo multi-agent system with customer, assembly, supply and workstation agents, auction-inspired negotiation, and multi-criteria decisions on cost, time, energy and reputation.",
+    tags: ["JaCaMo", "negotiation", "TupleSpace"],
+    icon: "gears",
+    accent: "cyan",
+  },
+  {
+    name: "Cloud IoT Traffic Processing on AWS",
+    kind: "research",
+    context: "École des Mines · 2025",
+    description:
+      "Distributed pipeline on EC2, S3, SQS, SNS and Lambda, with Java workers (Maven, AWS SDK) that consolidate CSV traffic data and compute flow and packet statistics in near real time.",
+    tags: ["AWS", "Java", "SQS", "Lambda"],
+    icon: "pipeline",
+    accent: "sky",
+  },
+  {
+    name: "Multi-Agent Smart City Waste Optimisation",
+    kind: "research",
+    context: "École des Mines · 2025",
+    description:
+      "Autonomous agents for dynamic task scheduling and route finding in a city, using Q-learning and heuristics to make waste collection more efficient.",
+    tags: ["multi-agent", "Q-learning"],
+    icon: "agents",
+    accent: "rose",
+  },
+  {
+    name: "AI Agent Simulation of Epidemic Spread",
+    kind: "research",
+    context: "École des Mines · 2024",
+    description:
+      "Multi-agent \u201czombie model\u201d simulation with adaptive behaviours and probabilistic decisions, used to compare containment strategies and public health interventions.",
+    tags: ["agent-based modelling", "simulation"],
+    icon: "virus",
+    accent: "emerald",
+  },
+  {
+    name: "Movie Recommender with Deep Learning",
+    kind: "research",
+    context: "Saint-Étienne · 2024",
+    description:
+      "Neural Collaborative Filtering model in PyTorch trained on 150K+ users and 20K movies, with PCA and Matplotlib analysis of the learned embeddings.",
+    tags: ["PyTorch", "NCF", "recommender systems"],
+    icon: "film",
+    accent: "amber",
+  },
+  {
+    name: "People Information App",
+    kind: "work",
+    context: "Startup · 2025–26",
+    description:
+      "Productivity platform for managing contacts, daily activities and task automation, built alongside my Master's.",
+    tags: ["React", "Tailwind"],
+    icon: "contacts",
+    accent: "cyan",
+  },
+  {
+    name: "Envoy & Blink Mobility",
+    kind: "work",
+    context: "Envoy Technologies · 2022–25",
+    description:
+      "Electric car sharing platforms where users book, drive and pay by time, with Stripe payments, subscriptions and INVERS remote vehicle control.",
+    tags: ["React", "TypeScript", "Stripe", "INVERS"],
+    image: envoyFE,
+    link: "https://www.envoythere.com/mobility-app",
   },
   {
     name: "Invyce",
+    kind: "work",
+    context: "Uconnect Technologies · 2021–22",
     description:
-      "Invyce as an accounting software, it has now transformed into an advanced accounting and smart invoicing software. With active feedback from customers, all the features & integrations within Invyce are optimized to deliver the best possible experience for business managers.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "react query",
-        color: "green-text-gradient",
-      },
-      {
-        name: "styled component/antd",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "ai",
-        color: "blue-text-gradient",
-      },
-    ],
+      "AI-based accounting and smart invoicing software, built with React, React Query and REST APIs.",
+    tags: ["React", "React Query", "AI"],
     image: invyceFE,
-    source_code_link: "https://enterprise.invyce.com/",
-  },
-  {
-    name: "Envoy/BlinkMobility",
-    description:
-      "En­voy is a community-based electric car sharing service and platform, providing electric vehicles as an exclusive amenity to apartments, hotels, and workplaces. Envoy electric vehicles are conveniently located on property with dedicated parking spaces and EV charging stations and can be reserved through the Envoy car sharing app. Mo­bil­i­ty as an Ameni­ty™ where you live, work or stay.",
-    tags: [
-      {
-        name: "reactjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "redux",
-        color: "green-text-gradient",
-      },
-      {
-        name: "material ui",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "nodejs",
-        color: "blue-text-gradient",
-      },
-    ],
-    image: envoyFE,
-    source_code_link: "https://www.envoythere.com/mobility-app",
-  },
-  {
-    name: "Infinity web market",
-    description:
-      "Welcome to Infinity Web Market, the revolutionary online marketplace designed exclusively for local transactions! With Infinity Web Market, you can seamlessly buy and sell a diverse range of items right in your community. From cars, mobile phones, and laptops to electronics, plots, and residences, our platform offers an extensive selection to cater to your needs",
-    tags: [
-      {
-        name: "reactjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "strapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "material ui",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "scss",
-        color: "blue-text-gradient",
-      },
-    ],
-    image: infinitywebFE,
-    source_code_link: "https://infinityweb.app/",
-  },
-  {
-    name: "Landa",
-    description:
-      "Real estate investing for everyone. Our platform welcomes both seasoned investors and newcomers alike, providing accessibility and resources to navigate the world of real estate. We believe in empowering individuals to build wealth and financial stability through property ownership. Join us on our mission to make real estate investing inclusive and attainable for all.",
-    tags: [
-      {
-        name: "Next js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Content-full",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "scss",
-        color: "blue-text-gradient",
-      },
-    ],
-    image: landaFE,
-    source_code_link: "https://landa.app/",
+    link: "https://enterprise.invyce.com/",
   },
 ];
 
-export {
-  services,
-  technologies,
-  experiences,
-  testimonials,
-  projects,
-  workFlow,
+// `logos` are shown as 3D balls inside each group (keys are Simple Icons
+// slugs, see components/Tech.jsx); `items` are the remaining skills as chips.
+export const skills = [
+  {
+    group: "AI & ML",
+    logos: ["python", "pytorch", "tensorflow", "scikitlearn", "keras", "numpy"],
+    items: ["Machine Learning", "Deep Learning", "Neural Networks", "YOLO", "Object Detection", "Digital Image Processing", "NLP", "LLMs", "SLMs", "Neural Collaborative Filtering", "Q-Learning", "Multi-Agent Systems (JaCaMo)", "Repast Simphony", "Statistics", "Matplotlib"],
+  },
+  {
+    group: "Semantic Web",
+    logos: ["semanticweb", "neo4j"],
+    items: ["RDF", "SPARQL", "OWL", "Ontologies", "Knowledge Graphs", "Linked Data", "SHACL", "Triplestores", "schema.org"],
+  },
+  {
+    group: "GIS Development",
+    logos: ["qgis", "qt", "postgresql"],
+    items: ["QGIS Plugins", "PyQt", "PostGIS", "D-TRO"],
+  },
+  {
+    group: "Web Development",
+    logos: ["javascript", "typescript", "react", "vuedotjs", "tailwindcss", "nodedotjs", "express", "springboot", "stripe"],
+    items: ["React Query", "Context API", "REST APIs", "INVERS (vehicle telematics)"],
+  },
+  {
+    group: "Data Engineering",
+    logos: ["pandas", "apacheairflow", "mysql", "openjdk"],
+    items: ["SQL", "Power BI"],
+  },
+  {
+    group: "Cloud & DevOps",
+    logos: ["amazonwebservices", "docker", "linux", "git", "github", "gitlab"],
+    items: ["EC2", "S3", "SQS", "SNS", "Lambda", "AWS SDK", "CI/CD"],
+  },
+  {
+    group: "Embedded & Mobile",
+    logos: ["cplusplus", "arduino", "espressif", "micropython", "mqtt", "kotlin", "androidstudio"],
+    items: ["CircuitPython", "CoAP"],
+  },
+  {
+    group: "Methods & Tools",
+    logos: ["jira", "atlassian", "apachemaven"],
+    items: ["Agile", "Scrum", "Code Review"],
+  },
+];
+
+export const languages = [
+  { name: "English", level: "B2 – Independent user" },
+  { name: "French", level: "A2 – Basic user" },
+];
+
+export const hobbies = ["Playing football", "Writing code", "Trekking"];
+
+export const award = {
+  title: "Winner, GB Tech Hackathon",
+  place: "Gilgit, Pakistan",
+  date: "09/2022",
+  text: "Secured 1st place in the first-ever GB Tech Hackathon.",
+  image: hackathonFE,
 };

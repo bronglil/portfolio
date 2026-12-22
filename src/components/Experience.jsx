@@ -1,87 +1,126 @@
-import React from "react";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-
-import "react-vertical-timeline-component/style.min.css";
 
 import { styles } from "../styles";
 import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
-import { textVariant } from "../utils/motion";
+import { fadeIn, textVariant } from "../utils/motion";
 
-const ExperienceCard = ({ experience }) => {
-  return (
-    <VerticalTimelineElement
-      contentStyle={{
-        background: "#1d1836",
-        color: "#fff",
-      }}
-      contentArrowStyle={{ borderRight: "7px solid  #232631" }}
-      date={experience.date}
-      iconStyle={{ background: experience.iconBg }}
-      icon={
-        <div className="flex justify-center items-center w-full h-full">
-          <img
-            src={experience.icon}
-            alt={experience.company_name}
-            className="w-[60%] h-[60%] object-contain"
-          />
-        </div>
-      }
+const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
+
+const CompanyBadge = ({ experience, size = "w-12 h-12" }) => (
+  <div
+    className={`${size} shrink-0 rounded-full flex items-center justify-center ring-2 ring-white/10`}
+    style={{ background: experience.iconBg }}
+  >
+    {experience.icon ? (
+      <img src={experience.icon} alt="" className="w-[62%] h-[62%] object-contain" />
+    ) : (
+      <span className="text-white font-bold text-[14px]">{experience.initials}</span>
+    )}
+  </div>
+);
+
+const ExperienceCard = ({ experience, index, active, setRef }) => (
+  <motion.article
+    ref={setRef}
+    data-index={index}
+    variants={fadeIn("up", "spring", 0.1, 0.6)}
+    className="relative pl-14 sm:pl-16"
+  >
+    <div className="absolute left-0 top-1">
+      <CompanyBadge experience={experience} />
+    </div>
+    <div
+      className={`${styles.card} bg-tertiary/85 backdrop-blur-[2px] p-6 transition-all duration-500 ${
+        active ? "border-[#915EFF]/60 shadow-[0_0_40px_-10px_rgba(145,94,255,0.55)]" : "opacity-80"
+      }`}
     >
-      <div>
-        <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
-        <p
-          className="text-secondary text-[16px] font-semibold flex items-center justify-start"
-          style={{ margin: 0 }}
-        >
-          <img
-            src={experience.icon}
-            alt={experience.company_name}
-            className="w-[10%] h-[10%] object-contain mr-3"
-          />{" "}
-          {experience.company_name}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[13px] text-teal-300 font-medium">
+          <span className="mr-1">{experience.location.flag}</span>
+          {experience.location.city}, {experience.location.country}
         </p>
+        <p className="text-[13px] text-secondary">{experience.date}</p>
       </div>
-
-      <ul className="mt-5 list-disc ml-5 space-y-2">
-        {experience.points.map((point, index) => (
-          <li
-            key={`experience-point-${index}`}
-            className="text-white-100 text-[14px] pl-1 tracking-wider"
-          >
-            {point}
+      <h3 className="mt-2 text-white text-[20px] sm:text-[22px] font-bold leading-snug">
+        {experience.title}
+      </h3>
+      <p className="text-secondary text-[15px] font-semibold">
+        {experience.company_name} · <span className="font-normal">{experience.place}</span>
+      </p>
+      <ul className="mt-4 space-y-2">
+        {experience.points.map(([lead, text]) => (
+          <li key={lead} className="text-white-100/90 text-[14px] leading-[22px] pl-4 relative">
+            <span className="absolute left-0 top-[9px] w-1.5 h-1.5 rounded-full bg-[#915EFF]" />
+            <span className="font-semibold text-white">{lead}</span> – {text}
           </li>
         ))}
       </ul>
-    </VerticalTimelineElement>
-  );
-};
+    </div>
+  </motion.article>
+);
 
 const Experience = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const cards = useRef([]);
+  const stops = experiences.map((e) => e.location);
+  const active = experiences[activeIndex];
+
+  // The card crossing the middle of the screen decides where the globe turns.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActiveIndex(Number(e.target.dataset.index));
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    cards.current.forEach((c) => c && observer.observe(c));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} text-center`}>
-          What I have done so far
-        </p>
-        <h2 className={`${styles.sectionHeadText} text-center`}>
-          Work Experience.
-        </h2>
+        <p className={styles.sectionSubText}>Pakistan → United States → France</p>
+        <h2 className={styles.sectionHeadText}>Work Experience.</h2>
       </motion.div>
 
-      <div className="mt-20 flex flex-col">
-        <VerticalTimeline>
+      <div className="mt-12 flex flex-col lg:flex-row-reverse gap-8 lg:gap-12">
+        {/* Globe: pinned while the timeline scrolls past it. On phones it sits
+            behind the cards as a background (negative margin = no layout space). */}
+        <div className="lg:w-[44%] sticky top-28 lg:top-24 z-0 self-start w-full h-[60vh] -mb-[60vh] lg:mb-0 lg:h-[480px] pointer-events-none lg:pointer-events-auto opacity-45 lg:opacity-100">
+          <div className="relative w-full h-full">
+            <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[#915EFF]/20 blur-[60px]" />
+            <Suspense fallback={null}>
+              <JourneyGlobe stops={stops} activeIndex={activeIndex} />
+            </Suspense>
+            <div className="pointer-events-none absolute bottom-4 inset-x-0 hidden lg:flex justify-center">
+              <div className="flex items-center gap-2 rounded-full bg-tertiary/90 border border-white/10 px-4 py-1.5 text-[13px] text-white">
+                <span>{active.location.flag}</span>
+                <span className="font-semibold">{active.location.country}</span>
+                <span className="text-secondary">· {active.company_name.split(" (")[0]}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Timeline */}
+        <div className="relative z-10 flex-1 flex flex-col gap-10">
+          <div className="absolute left-6 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#915EFF] via-teal-400/60 to-transparent" />
           {experiences.map((experience, index) => (
             <ExperienceCard
-              key={`experience-${index}`}
+              key={experience.company_name}
               experience={experience}
+              index={index}
+              active={index === activeIndex}
+              setRef={(el) => (cards.current[index] = el)}
             />
           ))}
-        </VerticalTimeline>
+        </div>
       </div>
     </>
   );
