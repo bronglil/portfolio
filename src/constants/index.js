@@ -1,4 +1,4 @@
-import { uConnect, envoy, envoyFE, invyceFE, hackathonFE } from "../assets";
+import { uConnect, envoy, mhtc, envoyFE, invyceFE, hackathonFE } from "../assets";
 
 // Everything on the site comes from this file, so updating the CV means
 // updating this file (and replacing public/Sajid_CV.pdf).
@@ -69,8 +69,9 @@ export const experiences = [
     title: "Software Engineer (GIS / QGIS Development)",
     company_name: "MHTC",
     place: "Saint-Hélen, France · On-site",
-    initials: "MH",
-    iconBg: "#0f766e",
+    icon: mhtc,
+    iconBg: "#ffffff",
+    iconScale: "88%",
     date: "03/2026 – Present",
     location: { city: "Saint-Hélen", country: "France", flag: "🇫🇷", countryId: "250", lat: 48.47, lon: -1.96 },
     points: [
@@ -120,18 +121,21 @@ export const education = [
     degree: "M2 – Artificial Intelligence and Internet of Things",
     school: "Université Jean Monnet & École des Mines, Saint-Étienne, France",
     date: "09/2025 – 07/2026",
+    level: "Master 2", place: "Saint-Étienne, France", flag: "🇫🇷",
     courses: "Digital Twins, Semantic Web, Multi-Agent Communication, Cyber Security, Cloud Computing",
   },
   {
     degree: "M1 – Artificial Intelligence and Internet of Things",
     school: "Université Jean Monnet & École des Mines, Saint-Étienne, France",
     date: "09/2024 – 07/2025",
+    level: "Master 1", place: "Saint-Étienne, France", flag: "🇫🇷",
     courses: "Machine Learning, Statistics and Data Mining, Algorithms, Artificial Intelligence, WoT, IoT",
   },
   {
     degree: "Bachelor of Science – Computer Science",
     school: "Institute of Management Sciences (IMS), Peshawar, Pakistan",
     date: "09/2016 – 07/2020",
+    level: "Bachelor", place: "Peshawar, Pakistan", flag: "🇵🇰",
     courses: "Data Structures and Algorithms, Machine Learning, Databases, Software Engineering, Computer Networks",
   },
 ];
@@ -307,11 +311,15 @@ export const skills = [
 ];
 
 export const languages = [
-  { name: "English", level: "B2 – Independent user" },
-  { name: "French", level: "A2 – Basic user" },
+  { name: "English", level: "B2 – Independent user", code: "B2", percent: 67, flag: "🇬🇧" },
+  { name: "French", level: "A2 – Basic user", code: "A2", percent: 33, flag: "🇫🇷" },
 ];
 
-export const hobbies = ["Playing football", "Writing code", "Trekking"];
+export const hobbies = [
+  { name: "Playing football", icon: "football" },
+  { name: "Writing code", icon: "code" },
+  { name: "Trekking", icon: "mountain" },
+];
 
 export const award = {
   title: "Winner, GB Tech Hackathon",

@@ -4,6 +4,97 @@ import { styles } from "../styles";
 import { education, languages, award, hobbies } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
+import { FeatureIcon } from "./icons/feature";
+
+// Colours per degree, newest first: violet, teal, sky.
+const DEGREE_COLOURS = ["#a855f7", "#14b8a6", "#38bdf8"];
+
+const Chip = ({ children, color }) => (
+  <span
+    className="rounded-full border px-2.5 py-1 text-[12px] text-white-100"
+    style={{ borderColor: `${color}55`, background: `${color}14` }}
+  >
+    {children}
+  </span>
+);
+
+const DegreeCard = ({ e, index }) => {
+  const color = DEGREE_COLOURS[index % DEGREE_COLOURS.length];
+  return (
+    <motion.li variants={fadeIn("up", "spring", index * 0.15, 0.7)} className="relative pl-16 sm:pl-20">
+      {/* timeline node: graduation cap */}
+      <div
+        className="absolute left-0 top-2 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-white"
+        style={{ background: `linear-gradient(135deg, ${color}, ${color}88)`, boxShadow: `0 10px 30px -8px ${color}` }}
+      >
+        <FeatureIcon name="grad" size={26} />
+      </div>
+
+      <div
+        className="group rounded-3xl p-[1px] transition-transform duration-500 hover:-translate-y-1"
+        style={{ background: `linear-gradient(140deg, ${color}aa, rgba(255,255,255,0.06) 45%, ${color}44)` }}
+      >
+        <div className="relative overflow-hidden rounded-3xl bg-[#0d0b24] p-5 sm:p-6">
+          <div className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full blur-[70px] opacity-30 transition-opacity duration-500 group-hover:opacity-55" style={{ background: color }} />
+          <div className="pointer-events-none absolute -bottom-6 -right-4 opacity-[0.06]" style={{ color }}>
+            <FeatureIcon name="grad" size={130} />
+          </div>
+
+          <div className="relative">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.15em]" style={{ color, background: `${color}1f` }}>
+                {e.level}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[12px] text-secondary">
+                <FeatureIcon name="calendar" size={14} /> {e.date}
+              </span>
+            </div>
+            <h3 className="mt-3 text-white text-[18px] sm:text-[20px] font-bold leading-snug">
+              {e.degree.replace(/^(M[12]|Bachelor of Science) – /, (m, k) => (k.startsWith("Bachelor") ? "BSc " : ""))}
+            </h3>
+            <p className="mt-1.5 flex items-start gap-2 text-secondary text-[14px]">
+              <span className="mt-0.5 shrink-0" style={{ color }}>
+                <FeatureIcon name="school" size={16} />
+              </span>
+              <span>
+                {e.school.split(",")[0]}
+                <span className="text-white-100/60"> · {e.flag} {e.place}</span>
+              </span>
+            </p>
+            {e.courses && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {e.courses.split(", ").map((c) => (
+                  <Chip key={c} color={color}>
+                    {c}
+                  </Chip>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.li>
+  );
+};
+
+const SideCard = ({ title, icon, color, children, delay }) => (
+  <motion.div
+    variants={fadeIn("up", "spring", delay, 0.7)}
+    className="rounded-3xl p-[1px]"
+    style={{ background: `linear-gradient(140deg, ${color}aa, rgba(255,255,255,0.06) 50%, ${color}44)` }}
+  >
+    <div className="relative overflow-hidden rounded-3xl bg-[#0d0b24] p-5">
+      <div className="pointer-events-none absolute -top-16 -right-16 w-40 h-40 rounded-full blur-[60px] opacity-25" style={{ background: color }} />
+      <div className="relative flex items-center gap-3">
+        <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white" style={{ background: `linear-gradient(135deg, ${color}, ${color}88)` }}>
+          <FeatureIcon name={icon} size={20} />
+        </div>
+        <h3 className="text-white font-bold text-[17px]">{title}</h3>
+      </div>
+      <div className="relative mt-4">{children}</div>
+    </div>
+  </motion.div>
+);
 
 const Education = () => (
   <>
@@ -12,68 +103,77 @@ const Education = () => (
       <h2 className={styles.sectionHeadText}>Education.</h2>
     </motion.div>
 
-    <div className="mt-10 grid lg:grid-cols-3 gap-6">
-      <div className="lg:col-span-2 flex flex-col gap-4">
+    <div className="mt-12 grid lg:grid-cols-5 gap-10">
+      {/* Degrees timeline */}
+      <ol className="relative lg:col-span-3 flex flex-col gap-8">
+        <div className="absolute left-6 sm:left-7 top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#a855f7] via-teal-400/70 to-sky-400/30" />
         {education.map((e, i) => (
-          <motion.div
-            key={e.degree}
-            variants={fadeIn("up", "spring", i * 0.15, 0.6)}
-            className={`${styles.card} p-5 flex flex-col sm:flex-row justify-between gap-2`}
-          >
-            <div>
-              <h3 className="text-white font-bold text-[17px]">{e.degree}</h3>
-              <p className="text-secondary text-[14px]">{e.school}</p>
-              {e.courses && (
-                <p className="mt-2 text-white-100/80 text-[13px] leading-[20px]">
-                  <span className="text-white font-semibold">Courses:</span> {e.courses}
-                </p>
-              )}
-            </div>
-            <p className="text-teal-300 text-[13px] whitespace-nowrap sm:self-start">{e.date}</p>
-          </motion.div>
+          <DegreeCard key={e.degree} e={e} index={i} />
         ))}
+      </ol>
 
-        <motion.div variants={fadeIn("up", "spring", 0.45, 0.6)} className={`${styles.card} p-5`}>
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div>
-              <h3 className="text-white font-bold text-[17px]">Languages</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {languages.map((l) => (
-                  <span key={l.name} className={styles.chip}>
-                    <span className="font-semibold text-white">{l.name}</span> · {l.level}
-                  </span>
-                ))}
-              </div>
+      {/* Award, languages, hobbies */}
+      <div className="lg:col-span-2 flex flex-col gap-6">
+        <motion.div
+          variants={fadeIn("up", "spring", 0.1, 0.7)}
+          className="rounded-3xl p-[1px]"
+          style={{ background: "linear-gradient(140deg, #f59e0bcc, rgba(255,255,255,0.06) 50%, #fbbf2466)" }}
+        >
+          <div className="relative overflow-hidden rounded-3xl bg-[#0d0b24]">
+            <div className="relative">
+              <img src={award.image} alt="GB Tech Hackathon winners" loading="lazy" className="w-full aspect-[16/10] object-cover" />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0d0b24] to-transparent" />
             </div>
-            <div>
-              <h3 className="text-white font-bold text-[17px]">Outside work</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {hobbies.map((h) => (
-                  <span key={h} className={styles.chip}>{h}</span>
-                ))}
-              </div>
+            <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-amber-400 text-[#1a1203] text-[12px] font-bold px-3 py-1 shadow-lg shadow-amber-500/40">
+              <FeatureIcon name="trophy" size={14} /> 1st place
+            </div>
+            <div className="relative px-5 pb-5 pt-2">
+              <p className="text-[12px] uppercase tracking-[0.2em] text-amber-300 font-semibold">Award · {award.date}</p>
+              <h3 className="mt-1 text-white font-bold text-[20px]">{award.title}</h3>
+              <p className="text-secondary text-[14px]">{award.place}</p>
+              <p className="mt-2 text-white-100 text-[14px]">{award.text}</p>
             </div>
           </div>
         </motion.div>
-      </div>
 
-      <motion.div
-        variants={fadeIn("left", "spring", 0.2, 0.7)}
-        className="rounded-2xl p-[1px] green-pink-gradient"
-      >
-        <div className="h-full rounded-2xl bg-tertiary p-5 flex flex-col">
-          <p className="text-[13px] uppercase tracking-[0.2em] text-teal-300 font-semibold">Award · {award.date}</p>
-          <h3 className="mt-1 text-white font-bold text-[20px]">{award.title}</h3>
-          <p className="text-secondary text-[14px]">{award.place}</p>
-          <img
-            src={award.image}
-            alt="GB Tech Hackathon winners"
-            loading="lazy"
-            className="mt-4 w-full aspect-square object-cover rounded-xl"
-          />
-          <p className="mt-3 text-white-100 text-[14px]">{award.text}</p>
-        </div>
-      </motion.div>
+        <SideCard title="Languages" icon="language" color="#38bdf8" delay={0.2}>
+          <div className="space-y-4">
+            {languages.map((l) => (
+              <div key={l.name}>
+                <div className="flex items-center justify-between text-[14px]">
+                  <span className="text-white font-semibold">
+                    <span className="mr-1.5">{l.flag}</span>
+                    {l.name}
+                  </span>
+                  <span className="text-secondary text-[12px]">{l.level}</span>
+                </div>
+                <div className="mt-2 h-2 rounded-full bg-white/10 overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${l.percent}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.2, ease: "easeOut" }}
+                    className="h-full rounded-full bg-gradient-to-r from-sky-400 to-[#a855f7]"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </SideCard>
+
+        <SideCard title="Outside work" icon="mountain" color="#22c55e" delay={0.3}>
+          <div className="grid grid-cols-3 gap-3">
+            {hobbies.map((h) => (
+              <div key={h.name} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-center transition-colors hover:border-emerald-400/50">
+                <div className="mx-auto w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
+                  <FeatureIcon name={h.icon} size={20} />
+                </div>
+                <p className="mt-2 text-[12px] text-white-100 leading-tight">{h.name}</p>
+              </div>
+            ))}
+          </div>
+        </SideCard>
+      </div>
     </div>
   </>
 );
