@@ -14,7 +14,7 @@ const CompanyBadge = ({ experience, size = "w-12 h-12" }) => (
     style={{ background: experience.iconBg }}
   >
     {experience.icon ? (
-      <img src={experience.icon} alt="" className="w-[62%] h-[62%] object-contain" />
+      <img src={experience.icon} alt="" className="object-contain" style={{ width: experience.iconScale || "62%", height: experience.iconScale || "62%" }} />
     ) : (
       <span className="text-white font-bold text-[14px]">{experience.initials}</span>
     )}
@@ -89,7 +89,7 @@ const Experience = () => {
         <h2 className={styles.sectionHeadText}>Work Experience.</h2>
       </motion.div>
 
-      <div className="mt-12 flex flex-col lg:flex-row-reverse gap-8 lg:gap-12">
+      <div className="mt-12 flex flex-col lg:flex-row-reverse gap-8 lg:gap-12 overflow-clip">
         {/* Globe: pinned while the timeline scrolls past it. On phones it sits
             behind the cards as a background (negative margin = no layout space). */}
         <div className="lg:w-[44%] sticky top-28 lg:top-24 z-0 self-start w-full h-[60vh] -mb-[60vh] lg:mb-0 lg:h-[480px] pointer-events-none lg:pointer-events-auto opacity-45 lg:opacity-100">

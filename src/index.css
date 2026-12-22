@@ -227,3 +227,8 @@
   -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
 }
 
+
+/* Overview cards: a soft light that follows the mouse */
+.service-spot {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
+}
