@@ -31,26 +31,36 @@ export const navLinks = [
   { id: "contact", title: "Contact" },
 ];
 
+// Overview cards. `color` themes each card; `logos` are Simple Icons slugs
+// shown as small badges (see components/About.jsx).
 export const services = [
   {
     title: "AI & Computer Vision",
     text: "YOLO detection, tracking and custom-trained classifiers, PyTorch and TensorFlow.",
     icon: "vision",
+    color: "#a855f7",
+    logos: ["python", "pytorch", "tensorflow", "scikitlearn"],
   },
   {
     title: "GIS Development",
     text: "QGIS plugins with Python and PyQt, PostGIS workflows, D-TRO for UK councils.",
     icon: "map",
+    color: "#22c55e",
+    logos: ["qgis", "qt", "postgresql"],
   },
   {
     title: "Full-Stack Web",
     text: "React, TypeScript, Node and Spring Boot, with Stripe payments and REST APIs.",
     icon: "code",
+    color: "#3b82f6",
+    logos: ["react", "typescript", "nodedotjs", "springboot", "stripe"],
   },
   {
     title: "Cloud, IoT, Data & Automation",
     text: "AWS pipelines, Docker, MQTT and ESP32, Airflow workflows and automated spatial data processing.",
     icon: "cloud",
+    color: "#f97316",
+    logos: ["amazonwebservices", "docker", "mqtt", "espressif", "apacheairflow"],
   },
 ];
 

@@ -3,7 +3,7 @@ import { About, Contact, Experience, Education, Hero, Navbar, Tech, Works, Foote
 // Order: who I am → where I worked → what I studied → what I
 // built → what I use → get in touch.
 const App = () => (
-  <div className="relative z-0 bg-primary">
+  <div className="relative z-0 bg-primary overflow-x-clip">
     <Navbar />
     <Hero />
     <About />
