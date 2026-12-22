@@ -63,7 +63,7 @@ const ServiceCard = ({ index, title, text, icon, color, logos }) => {
     >
       <div
         onMouseMove={onMove}
-        className="service-card relative h-full overflow-hidden rounded-3xl bg-[#0d0b24] p-6 sm:p-7"
+        className="service-card relative h-full overflow-hidden rounded-3xl bg-[#0d0b24] p-5 sm:p-6"
         style={{ "--c": color }}
       >
         {/* soft colour glow in the corner and a light that follows the mouse */}
@@ -71,18 +71,18 @@ const ServiceCard = ({ index, title, text, icon, color, logos }) => {
         <div className="service-spot pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         {/* big faint icon */}
         <div className="pointer-events-none absolute -bottom-6 -right-6 opacity-[0.07] transition-transform duration-700 group-hover:rotate-[-8deg] group-hover:scale-110" style={{ color }}>
-          <FeatureIcon name={icon} size={150} />
+          <FeatureIcon name={icon} size={120} />
         </div>
 
-        <div className="relative">
+        <div className="relative flex flex-col h-full">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center text-white transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
             style={{ background: `linear-gradient(135deg, ${color}, ${color}88)`, boxShadow: `0 10px 30px -8px ${color}` }}
           >
             <FeatureIcon name={icon} size={28} />
           </div>
-          <h3 className="mt-5 text-white text-[19px] font-bold leading-snug">{title}</h3>
-          <p className="mt-2 text-secondary text-[14px] leading-[23px]">{text}</p>
+          <h3 className="mt-4 text-white text-[18px] font-bold leading-snug xl:min-h-[50px]">{title}</h3>
+          <p className="mt-2 text-secondary text-[14px] leading-[23px] xl:min-h-[92px]">{text}</p>
 
           <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
             {logos.map((slug) => {
@@ -126,7 +126,7 @@ const About = () => (
       ))}
     </motion.div>
 
-    <div className="mt-14 grid md:grid-cols-2 gap-6">
+    <div className="mt-14 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
       {services.map((s, i) => (
         <ServiceCard key={s.title} index={i} {...s} />
       ))}
