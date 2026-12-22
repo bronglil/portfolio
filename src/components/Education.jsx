@@ -161,7 +161,7 @@ const Education = () => (
           </div>
         </SideCard>
 
-        <SideCard title="Outside work" icon="mountain" color="#22c55e" delay={0.3}>
+        <SideCard title="Interests" icon="mountain" color="#22c55e" delay={0.3}>
           <div className="grid grid-cols-3 gap-3">
             {hobbies.map((h) => (
               <div key={h.name} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-center transition-colors hover:border-emerald-400/50">
