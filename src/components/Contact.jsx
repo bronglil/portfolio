@@ -9,6 +9,7 @@ import { profile, experiences } from "../constants";
 
 const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
 const STOPS = experiences.map((e) => e.location);
+const HOME = { lat: 48.4545, lon: -2.0473, countryId: "250", label: "Dinan, Brittany" };
 import { GithubIcon, LinkedinIcon, MailIcon } from "./icons";
 
 const SERVICE = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID;
@@ -113,7 +114,7 @@ const Contact = () => {
       <motion.div variants={slideIn("right", "tween", 0.2, 1)} className="relative xl:flex-1 xl:h-auto md:h-[550px] h-[340px]">
         <div className="pointer-events-none absolute inset-[15%] rounded-full bg-[#915EFF]/25 blur-[80px]" />
         <Suspense fallback={null}>
-          <JourneyGlobe stops={STOPS} spin />
+          <JourneyGlobe stops={STOPS} home={HOME} />
         </Suspense>
       </motion.div>
     </div>

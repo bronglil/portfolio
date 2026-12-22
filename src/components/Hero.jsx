@@ -5,8 +5,8 @@ import { styles } from "../styles";
 import { profile, CV_URL, experiences } from "../constants";
 
 const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
+const Avatar = lazy(() => import("./canvas/Avatar"));
 const STOPS = experiences.map((e) => e.location);
-import { sajid } from "../assets";
 import { GithubIcon, LinkedinIcon, MailIcon, FileIcon, ArrowIcon, DownloadIcon } from "./icons";
 
 const ROLES = ["AI Engineer", "GIS Developer", "Full-Stack Developer"];
@@ -46,16 +46,12 @@ const RoleRotator = () => {
 };
 
 const Hero = () => {
-  // Portrait tilts towards the mouse for a light 3D feel.
+  // The glow behind the avatar drifts with the mouse.
   const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 120, damping: 18 });
-  const rotX = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 120, damping: 18 });
   const glowX = useSpring(useTransform(mx, [-0.5, 0.5], [-30, 30]), { stiffness: 80, damping: 20 });
 
   const onMove = (e) => {
     mx.set(e.clientX / window.innerWidth - 0.5);
-    my.set(e.clientY / window.innerHeight - 0.5);
   };
 
   return (
@@ -104,7 +100,7 @@ const Hero = () => {
           </p>
         </motion.div>
 
-        {/* Centre: portrait */}
+        {/* Centre: 3D avatar that follows the cursor */}
         <div className="relative z-10 flex-1 flex justify-center items-end self-stretch md:absolute md:inset-x-0 md:bottom-0 md:top-24 pointer-events-none mt-8 md:mt-0">
           <motion.div
             style={{ x: glowX }}
@@ -122,19 +118,15 @@ const Hero = () => {
             </Suspense>
           </motion.div>
           <motion.div
-            style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 900 }}
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut", delay: 0.15 }}
-            className="relative h-[44svh] sm:h-[54svh] md:h-[66svh] max-h-[640px] max-w-[86vw] md:max-w-[34vw] aspect-[579/659]"
+            className="relative w-full max-w-[760px] h-[50svh] sm:h-[60svh] md:h-[88svh]"
           >
-            <img
-              src={sajid}
-              alt="Portrait of Sajid"
-              className="w-full h-full object-contain object-bottom drop-shadow-[0_0_35px_rgba(45,212,191,0.35)]"
-              draggable={false}
-            />
-            <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-primary to-transparent" />
+            <Suspense fallback={null}>
+              <Avatar />
+            </Suspense>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-primary to-transparent" />
           </motion.div>
         </div>
 

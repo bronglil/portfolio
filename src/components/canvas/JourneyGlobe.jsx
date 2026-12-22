@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { QuadraticBezierLine } from "@react-three/drei";
+import { Html, QuadraticBezierLine } from "@react-three/drei";
 import * as THREE from "three";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
@@ -11,6 +11,7 @@ const TEX_W = 2048;
 const TEX_H = 1024;
 const ACCENT = "#915EFF";
 const TEAL = "#2dd4bf";
+const HOME = "#10b981";
 
 // Same lat/lon → 3D mapping as THREE.SphereGeometry's UVs, so markers sit
 // exactly on the painted map.
@@ -52,7 +53,7 @@ const paintCountry = (ctx, f) => {
   );
 };
 
-const paintMap = (ctx, visited, activeId) => {
+const paintMap = (ctx, visited, activeId, homeId) => {
   ctx.fillStyle = "#0b0a24";
   ctx.fillRect(0, 0, TEX_W, TEX_H);
 
@@ -72,10 +73,11 @@ const paintMap = (ctx, visited, activeId) => {
     if (!f.geometry) return;
     paintCountry(ctx, f);
     ctx.fillStyle =
-      f.id === activeId ? ACCENT : visited.has(f.id) ? "#4c3a8a" : "#1f1b45";
+      f.id === homeId ? HOME : f.id === activeId ? ACCENT : visited.has(f.id) ? "#4c3a8a" : "#1f1b45";
     ctx.fill("evenodd");
-    ctx.strokeStyle = f.id === activeId ? "#e9d5ff" : "rgba(170, 166, 195, 0.35)";
-    ctx.lineWidth = f.id === activeId ? 2.5 : 1;
+    const strong = f.id === activeId || f.id === homeId;
+    ctx.strokeStyle = f.id === homeId ? "#d1fae5" : f.id === activeId ? "#e9d5ff" : "rgba(170, 166, 195, 0.35)";
+    ctx.lineWidth = strong ? 2.5 : 1;
     ctx.stroke();
   });
 };
@@ -116,11 +118,44 @@ const Marker = ({ lat, lon, active }) => {
 
 // spin: turn slowly on its own (hero / contact background) instead of
 // following the active stop.
-const Globe = ({ stops, activeIndex, spin }) => {
+// "I'm here" pin: green, pulsing, with a label that stays readable.
+const HomePin = ({ home }) => {
+  const ring = useRef();
+  const pos = useMemo(() => latLonToVec3(home.lat, home.lon, 1.006), [home]);
+  const quat = useMemo(
+    () => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), pos.clone().normalize()),
+    [pos]
+  );
+  useFrame(({ clock }) => {
+    if (!ring.current) return;
+    const t = (clock.getElapsedTime() % 1.4) / 1.4;
+    ring.current.scale.setScalar(1 + t * 3);
+    ring.current.material.opacity = 0.95 * (1 - t);
+  });
+  return (
+    <group position={pos} quaternion={quat}>
+      <mesh>
+        <circleGeometry args={[0.032, 32]} />
+        <meshBasicMaterial color={HOME} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh ref={ring}>
+        <ringGeometry args={[0.034, 0.044, 40]} />
+        <meshBasicMaterial color={HOME} transparent side={THREE.DoubleSide} />
+      </mesh>
+      <Html position={[0, 0.07, 0.02]} center zIndexRange={[20, 0]}>
+        <div className="whitespace-nowrap rounded-full bg-emerald-500 text-white text-[12px] sm:text-[13px] font-semibold px-3 py-1 shadow-lg shadow-emerald-500/40">
+          I'm here · {home.label}
+        </div>
+      </Html>
+    </group>
+  );
+};
+
+const Globe = ({ stops, activeIndex, spin, home }) => {
   const group = useRef();
-  const active = spin ? null : stops[activeIndex];
+  const active = home || (spin ? null : stops[activeIndex]);
   // The stop before this one in time (stops are listed newest first).
-  const previous = spin ? null : stops[activeIndex + 1];
+  const previous = spin || home ? null : stops[activeIndex + 1];
 
   const canvas = useMemo(() => {
     const c = document.createElement("canvas");
@@ -137,9 +172,9 @@ const Globe = ({ stops, activeIndex, spin }) => {
 
   useEffect(() => {
     const visited = new Set((spin ? stops : stops.slice(activeIndex)).map((s) => s.countryId));
-    paintMap(canvas.getContext("2d"), visited, active ? active.countryId : null);
+    paintMap(canvas.getContext("2d"), visited, home ? null : active ? active.countryId : null, home ? home.countryId : null);
     texture.needsUpdate = true;
-  }, [activeIndex, active, spin, stops, canvas, texture]);
+  }, [activeIndex, active, spin, home, stops, canvas, texture]);
 
   useEffect(() => () => texture.dispose(), [texture]);
 
@@ -159,7 +194,8 @@ const Globe = ({ stops, activeIndex, spin }) => {
       return;
     }
     const k = 1 - Math.exp(-delta * 3);
-    g.rotation.y += (shortestAngle(g.rotation.y, target.y) - g.rotation.y) * k;
+    const sway = home ? Math.sin(performance.now() / 2400) * 0.25 : 0;
+    g.rotation.y += (shortestAngle(g.rotation.y, target.y + sway) - g.rotation.y) * k;
     g.rotation.x += (target.x - g.rotation.x) * k;
   });
 
@@ -179,8 +215,9 @@ const Globe = ({ stops, activeIndex, spin }) => {
         <meshStandardMaterial map={texture} roughness={0.85} metalness={0.05} />
       </mesh>
       {stops.map((s, i) => (
-        <Marker key={s.city} lat={s.lat} lon={s.lon} active={!spin && i === activeIndex} />
+        <Marker key={s.city} lat={s.lat} lon={s.lon} active={!spin && !home && i === activeIndex} />
       ))}
+      {home && <HomePin home={home} />}
       {arc && (
         <QuadraticBezierLine
           key={`${previous.city}-${active.city}`}
@@ -205,12 +242,12 @@ const Atmosphere = () => (
   </mesh>
 );
 
-const JourneyGlobe = ({ stops, activeIndex = 0, spin = false }) => (
+const JourneyGlobe = ({ stops, activeIndex = 0, spin = false, home = null }) => (
   <Canvas camera={{ position: [0, 0, 3.1], fov: 45 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
     <ambientLight intensity={1.1} />
     <directionalLight position={[2, 2, 3]} intensity={1.4} />
     <Suspense fallback={null}>
-      <Globe stops={stops} activeIndex={activeIndex} spin={spin} />
+      <Globe stops={stops} activeIndex={activeIndex} spin={spin} home={home} />
       <Atmosphere />
     </Suspense>
   </Canvas>
