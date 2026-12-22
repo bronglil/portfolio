@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { services, stats, profile } from "../constants";
+import { services, profile } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 import { FeatureIcon } from "./icons/feature";
@@ -13,30 +13,13 @@ const About = () => (
       <h2 className={styles.sectionHeadText}>Overview.</h2>
     </motion.div>
 
-    <div className="mt-6 grid lg:grid-cols-5 gap-10">
-      <motion.div variants={fadeIn("", "", 0.1, 1)} className="lg:col-span-3 space-y-4">
-        {profile.summary.map((p) => (
-          <p key={p.slice(0, 20)} className="text-secondary text-[16px] leading-[28px]">
-            {p}
-          </p>
-        ))}
-      </motion.div>
-
-      <div className="lg:col-span-2 grid grid-cols-2 gap-4 self-start">
-        {stats.map((s, i) => (
-          <motion.div
-            key={s.label}
-            variants={fadeIn("up", "spring", i * 0.15, 0.6)}
-            className={`${styles.card} p-5`}
-          >
-            <p className="text-[34px] font-black bg-gradient-to-r from-[#915EFF] to-teal-300 bg-clip-text text-transparent">
-              {s.value}
-            </p>
-            <p className="text-secondary text-[13px] leading-[18px] mt-1">{s.label}</p>
-          </motion.div>
-        ))}
-      </div>
-    </div>
+    <motion.div variants={fadeIn("", "", 0.1, 1)} className="mt-6 max-w-3xl space-y-4">
+      {profile.summary.map((p) => (
+        <p key={p.slice(0, 20)} className="text-secondary text-[16px] leading-[28px]">
+          {p}
+        </p>
+      ))}
+    </motion.div>
 
     <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {services.map((s, i) => (

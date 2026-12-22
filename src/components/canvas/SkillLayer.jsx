@@ -16,10 +16,25 @@ const logoTexture = (icon) => {
   const ctx = c.getContext("2d");
   const pad = 30;
   const scale = (size - pad * 2) / 24;
-  ctx.translate(pad, pad);
-  ctx.scale(scale, scale);
-  ctx.fillStyle = `#${icon.hex}`;
-  ctx.fill(new Path2D(icon.path));
+  if (icon.path) {
+    ctx.translate(pad, pad);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = `#${icon.hex}`;
+    ctx.fill(new Path2D(icon.path));
+  } else {
+    // no brand logo: a short tag (e.g. "ML", "NLP") sized to fit the ball face
+    const text = icon.tag;
+    let fs = 120;
+    ctx.font = `800 ${fs}px Poppins, Arial, sans-serif`;
+    while (ctx.measureText(text).width > size * 0.72 && fs > 30) {
+      fs -= 4;
+      ctx.font = `800 ${fs}px Poppins, Arial, sans-serif`;
+    }
+    ctx.fillStyle = `#${icon.hex}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, size / 2, size / 2 + fs * 0.05);
+  }
   const t = new THREE.CanvasTexture(c);
   t.encoding = THREE.sRGBEncoding;
   t.anisotropy = 4;

@@ -116,6 +116,81 @@ const LABELS = {
 
 const label = (slug) => LABELS[slug] || ICONS[slug]?.title || slug;
 
+// Skills without a brand logo get a short tag on their ball, in the group colour.
+const GROUP_COLOURS = {
+  "AI & ML": "7c3aed",
+  "Semantic Web": "d97706",
+  "GIS Development": "15803d",
+  "Web Development": "2563eb",
+  "Data Engineering": "0f766e",
+  "Cloud & DevOps": "ea580c",
+  "Embedded & Mobile": "e11d48",
+  "Methods & Tools": "475569",
+};
+const TAGS = {
+  "Machine Learning": "ML",
+  "Deep Learning": "DL",
+  "Neural Networks": "NN",
+  "YOLO": "YOLO",
+  "Object Detection": "OD",
+  "Digital Image Processing": "DIP",
+  "NLP": "NLP",
+  "LLMs": "LLM",
+  "SLMs": "SLM",
+  "Neural Collaborative Filtering": "NCF",
+  "Q-Learning": "Q",
+  "Multi-Agent Systems (JaCaMo)": "MAS",
+  "Repast Simphony": "RS",
+  "Statistics": "σ",
+  "Matplotlib": "plt",
+  "RDF": "RDF",
+  "SPARQL": "SPARQL",
+  "OWL": "OWL",
+  "Ontologies": "ONT",
+  "Knowledge Graphs": "KG",
+  "Linked Data": "LD",
+  "SHACL": "SHACL",
+  "Triplestores": "TS",
+  "schema.org": "{ }",
+  "QGIS Plugins": "QGIS+",
+  "PyQt": "PyQt",
+  "PostGIS": "GIS",
+  "D-TRO": "D-TRO",
+  "React Query": "RQ",
+  "Context API": "CTX",
+  "REST APIs": "REST",
+  "INVERS (vehicle telematics)": "INV",
+  "SQL": "SQL",
+  "Power BI": "BI",
+  "EC2": "EC2",
+  "S3": "S3",
+  "SQS": "SQS",
+  "SNS": "SNS",
+  "Lambda": "λ",
+  "AWS SDK": "SDK",
+  "CI/CD": "CI/CD",
+  "CircuitPython": "CPy",
+  "CoAP": "CoAP",
+  "Agile": "AGILE",
+  "Scrum": "SCRUM",
+  "Code Review": "CR",
+};
+const tagFor = (name) =>
+  TAGS[name] ||
+  name
+    .replace(/\(.*?\)/g, "")
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase())
+    .join("")
+    .slice(0, 4);
+const itemKey = (name) => `item:${name}`;
+skills.forEach((g) =>
+  g.items.forEach((name) => {
+    ICONS[itemKey(name)] = { title: name, tag: tagFor(name), hex: GROUP_COLOURS[g.group] || "915EFF" };
+  })
+);
+
 const Tech = () => {
   const grid = useRef(null);
   return (
@@ -134,27 +209,20 @@ const Tech = () => {
           >
             <h3 className="text-white font-bold text-[17px]">{g.group}</h3>
 
-            {/* Placeholders: the 3D layer draws a logo ball on each */}
+            {/* Placeholders: the 3D layer draws a ball on each (logo or tag) */}
             <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
-              {g.logos.filter((slug) => ICONS[slug]).map((slug) => (
-                <li key={slug} className="w-[68px] sm:w-[76px] flex flex-col items-center">
-                  <div data-skill-anchor={slug} className="w-14 h-14 sm:w-16 sm:h-16 rounded-full" title={label(slug)} />
+              {[
+                ...g.logos.filter((slug) => ICONS[slug]).map((slug) => ({ key: slug, name: label(slug) })),
+                ...g.items.map((name) => ({ key: itemKey(name), name })),
+              ].map(({ key, name }) => (
+                <li key={key} className="w-[68px] sm:w-[76px] flex flex-col items-center">
+                  <div data-skill-anchor={key} className="w-14 h-14 sm:w-16 sm:h-16 rounded-full" title={name} />
                   <span className="mt-1.5 text-[11px] sm:text-[12px] text-secondary text-center leading-tight">
-                    {label(slug)}
+                    {name}
                   </span>
                 </li>
               ))}
             </ul>
-
-            {g.items.length > 0 && (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {g.items.map((item) => (
-                  <span key={item} className={`${styles.chip} hover:border-[#915EFF]/60 hover:text-white transition-colors`}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-            )}
           </motion.div>
         ))}
       </div>

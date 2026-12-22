@@ -31,13 +31,6 @@ export const navLinks = [
   { id: "contact", title: "Contact" },
 ];
 
-export const stats = [
-  { value: "4+", label: "years building software" },
-  { value: "89%", label: "vehicle counting accuracy" },
-  { value: "20+", label: "US states on Envoy Mobility" },
-  { value: "1st", label: "GB Tech Hackathon" },
-];
-
 export const services = [
   {
     title: "AI & Computer Vision",
@@ -55,8 +48,8 @@ export const services = [
     icon: "code",
   },
   {
-    title: "Cloud, IoT & Data",
-    text: "AWS pipelines, Docker, MQTT and ESP32, knowledge graphs with RDF and SPARQL.",
+    title: "Cloud, IoT, Data & Automation",
+    text: "AWS pipelines, Docker, MQTT and ESP32, Airflow workflows and automated spatial data processing.",
     icon: "cloud",
   },
 ];
