@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from "react";
 
 import { styles } from "../styles";
-import { navLinks, CV_URL } from "../constants";
+import { CV_URL } from "../constants";
+import { useLanguage } from "../i18n";
+import LanguageSwitch from "./LanguageSwitch";
 import { logo, menu, close } from "../assets";
 
 const Navbar = () => {
+  const { t, content: { navLinks, profile } } = useLanguage();
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -57,12 +60,12 @@ const Navbar = () => {
             Sajid
             <span className="xl:inline hidden text-secondary font-medium">
               {" "}
-              · Software &amp; AI Engineer
+              · {profile.role}
             </span>
           </p>
         </a>
 
-        <ul className="list-none hidden lg:flex flex-row items-center gap-6 xl:gap-7">
+        <ul className="list-none hidden lg:flex flex-row items-center gap-4 xl:gap-6">
           {navLinks.map((nav) => (
             <li key={nav.id} className={`${linkClass(nav.id)} text-[16px] font-medium`}>
               <a href={`#${nav.id}`}>{nav.title}</a>
@@ -70,15 +73,19 @@ const Navbar = () => {
           ))}
           <li>
             <a href={CV_URL} download="Sajid_CV.pdf" className={`${styles.btnPrimary} !px-4 !py-2 text-[15px]`}>
-              Download CV
+              {t.nav.cv}
             </a>
+          </li>
+          <li>
+            <LanguageSwitch />
           </li>
         </ul>
 
-        <div className="lg:hidden flex flex-1 justify-end items-center">
+        <div className="lg:hidden flex flex-1 justify-end items-center gap-4">
+          <LanguageSwitch />
           <button
             type="button"
-            aria-label={toggle ? "Close menu" : "Open menu"}
+            aria-label={toggle ? t.nav.close : t.nav.open}
             aria-expanded={toggle}
             onClick={() => setToggle(!toggle)}
           >
@@ -100,7 +107,7 @@ const Navbar = () => {
               ))}
               <li>
                 <a href={CV_URL} download="Sajid_CV.pdf" className={`${styles.btnPrimary} !px-4 !py-2 text-[15px]`}>
-                  Download CV
+                  {t.nav.cv}
                 </a>
               </li>
             </ul>

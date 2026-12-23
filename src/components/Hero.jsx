@@ -3,13 +3,12 @@ import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from
 
 import { styles } from "../styles";
 import { profile, CV_URL, experiences } from "../constants";
+import { useLanguage } from "../i18n";
 
 const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
 const STOPS = experiences.map((e) => e.location);
 import { sajid } from "../assets";
 import { GithubIcon, LinkedinIcon, MailIcon, FileIcon, ArrowIcon, DownloadIcon } from "./icons";
-
-const ROLES = ["AI Engineer", "GIS Developer", "Full-Stack Developer"];
 
 const socials = [
   { label: "GitHub", href: profile.github, Icon: GithubIcon },
@@ -19,18 +18,18 @@ const socials = [
 ];
 
 // Cycles through the roles, like a slow rolodex.
-const RoleRotator = () => {
+const RoleRotator = ({ roles }) => {
   const [i, setI] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % ROLES.length), 2600);
+    const t = setInterval(() => setI((n) => (n + 1) % roles.length), 2600);
     return () => clearInterval(t);
-  }, []);
-  const [first, ...rest] = ROLES[i].split(" ");
+  }, [roles]);
+  const [first, ...rest] = roles[i].split(" ");
   return (
     <span className="relative block h-[2.2em] overflow-hidden" aria-live="polite">
       <AnimatePresence mode="wait">
         <motion.span
-          key={ROLES[i]}
+          key={roles[i]}
           initial={{ y: "100%", opacity: 0 }}
           animate={{ y: "0%", opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
@@ -46,6 +45,7 @@ const RoleRotator = () => {
 };
 
 const Hero = () => {
+  const { lang, t, content } = useLanguage();
   // Portrait tilts towards the mouse for a light 3D feel.
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -82,25 +82,25 @@ const Hero = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="relative z-20 md:w-[32%] md:pl-10"
         >
-          <p className="text-teal-300 text-[20px] sm:text-[26px] tracking-wide">Hello! I'm</p>
+          <p className="text-teal-300 text-[20px] sm:text-[26px] tracking-wide">{t.hero.hello}</p>
           <h1 className="text-white font-semibold uppercase tracking-[0.04em] leading-[0.95] text-[56px] sm:text-[80px] lg:text-[96px]">
             {profile.name}
           </h1>
-          <p className="md:hidden mt-2 text-white text-[20px] font-semibold">{profile.role}</p>
+          <p className="md:hidden mt-2 text-white text-[20px] font-semibold">{content.profile.role}</p>
           <p className="mt-4 text-secondary text-[15px] sm:text-[16px] leading-[26px] max-w-sm">
-            {profile.tagline}
+            {content.profile.tagline}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={CV_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary}>
-              View CV <ArrowIcon />
+              {t.hero.viewCv} <ArrowIcon />
             </a>
             <a href={CV_URL} download="Sajid_CV.pdf" className={styles.btnGhost}>
-              <DownloadIcon /> Download
+              <DownloadIcon /> {t.hero.download}
             </a>
           </div>
           <p className="mt-5 inline-flex items-center gap-2 text-[13px] text-white-100/80">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Open to opportunities · {profile.location}
+            {t.hero.open} · {content.profile.location}
           </p>
         </motion.div>
 
@@ -130,7 +130,7 @@ const Hero = () => {
           >
             <img
               src={sajid}
-              alt="Portrait of Sajid"
+              alt={t.hero.portrait}
               className="w-full h-full object-contain object-bottom drop-shadow-[0_0_35px_rgba(45,212,191,0.35)]"
               draggable={false}
             />
@@ -145,11 +145,13 @@ const Hero = () => {
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           className="relative z-20 hidden md:block md:ml-auto md:w-[30%] md:pl-6"
         >
-          <p className="text-teal-300 text-[24px] tracking-wide">Software &amp;</p>
-          <div className="font-bold uppercase text-[30px] lg:text-[38px] xl:text-[54px] leading-[1.1]">
-            <RoleRotator />
+          <p className="text-teal-300 text-[24px] tracking-wide">{t.hero.roleIntro}</p>
+          <div className={`font-bold uppercase leading-[1.1] ${
+              lang === "fr" ? "text-[22px] lg:text-[30px] xl:text-[42px]" : "text-[30px] lg:text-[38px] xl:text-[54px]"
+            }`}>
+            <RoleRotator key={lang} roles={t.hero.roles} />
           </div>
-          <p className="mt-3 text-secondary text-[15px]">MSc AI &amp; IoT · École des Mines</p>
+          <p className="mt-3 text-secondary text-[15px]">{t.hero.degree}</p>
         </motion.div>
       </div>
 
@@ -176,7 +178,7 @@ const Hero = () => {
         rel="noreferrer"
         className="absolute right-8 bottom-10 z-20 hidden md:inline-flex items-center gap-2 text-white/50 hover:text-white tracking-[0.3em] text-[14px] transition-colors"
       >
-        RESUME <FileIcon width={16} height={16} />
+        {t.hero.resume} <FileIcon width={16} height={16} />
       </a>
     </section>
   );

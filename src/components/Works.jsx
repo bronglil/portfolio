@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
-import { projects } from "../constants";
+import { useLanguage } from "../i18n";
 import { fadeIn, textVariant } from "../utils/motion";
 import { ArrowIcon } from "./icons";
 import { FeatureIcon } from "./icons/feature";
@@ -18,7 +18,7 @@ const TINTS = {
   cyan: "#06b6d4",
 };
 
-const ProjectCard = ({ index, name, context, description, tags, image, icon, accent, link }) => (
+const ProjectCard = ({ index, name, context, description, tags, image, icon, accent, link, openLabel }) => (
   <motion.article
     layout
     initial="hidden"
@@ -50,7 +50,7 @@ const ProjectCard = ({ index, name, context, description, tags, image, icon, acc
           href={link}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Open ${name}`}
+          aria-label={`${openLabel} ${name}`}
           className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center"
         >
           <ArrowIcon />
@@ -72,44 +72,40 @@ const ProjectCard = ({ index, name, context, description, tags, image, icon, acc
   </motion.article>
 );
 
-const FILTERS = [
-  { id: "all", label: "All" },
-  { id: "work", label: "Work" },
-  { id: "research", label: "Research & study" },
-];
+const FILTERS = ["all", "work", "research"];
 
 const Works = () => {
+  const { t, content: { projects } } = useLanguage();
   const [filter, setFilter] = useState("all");
   const shown = projects.filter((p) => filter === "all" || p.kind === filter);
   return (
   <>
     <motion.div variants={textVariant()}>
-      <p className={styles.sectionSubText}>My work</p>
-      <h2 className={styles.sectionHeadText}>Projects.</h2>
+      <p className={styles.sectionSubText}>{t.projects.sub}</p>
+      <h2 className={styles.sectionHeadText}>{t.projects.head}</h2>
     </motion.div>
 
     <motion.p variants={fadeIn("", "", 0.1, 1)} className="mt-3 text-secondary text-[16px] max-w-3xl leading-[28px]">
-      From traffic surveys and GIS plugins to knowledge graphs, cloud pipelines and products used by thousands of
-      drivers: a selection of what I have built at work and during my Master's.
+      {t.projects.intro}
     </motion.p>
 
-    <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
-      {FILTERS.map((f) => (
+    <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label={t.projects.filter}>
+      {FILTERS.map((id) => (
         <button
-          key={f.id}
+          key={id}
           type="button"
           role="tab"
-          aria-selected={filter === f.id}
-          onClick={() => setFilter(f.id)}
+          aria-selected={filter === id}
+          onClick={() => setFilter(id)}
           className={`rounded-full px-4 py-1.5 text-[14px] font-medium border transition-colors ${
-            filter === f.id
+            filter === id
               ? "bg-[#915EFF] border-[#915EFF] text-white"
               : "border-white/15 text-secondary hover:text-white hover:border-white/40"
           }`}
         >
-          {f.label}
+          {t.projects.filters[id]}
           <span className="ml-1.5 opacity-70">
-            {f.id === "all" ? projects.length : projects.filter((p) => p.kind === f.id).length}
+            {id === "all" ? projects.length : projects.filter((p) => p.kind === id).length}
           </span>
         </button>
       ))}
@@ -117,7 +113,7 @@ const Works = () => {
 
     <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {shown.map((project, index) => (
-        <ProjectCard key={project.name} index={index} {...project} />
+        <ProjectCard key={project.id} index={index} openLabel={t.projects.openProject} {...project} />
       ))}
     </div>
   </>

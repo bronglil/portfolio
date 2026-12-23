@@ -232,3 +232,29 @@
 .service-spot {
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
 }
+
+/* Flag on a globe pin: the flag image (--flag), with a fold of light and shade
+   running across so it looks like cloth in the wind. */
+.flag-cloth {
+  background:
+    linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, 0.22) 25%, rgba(255, 255, 255, 0.25) 50%, rgba(0, 0, 0, 0.22) 75%, transparent 100%) 0 0 / 200% 100%,
+    var(--flag) 0 0 / 100% 100%;
+  border-radius: 0 3px 3px 0;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.6);
+  transform-origin: left center;
+  animation: flag-wave 2.4s ease-in-out infinite, flag-fold 2.4s linear infinite;
+}
+
+@keyframes flag-wave {
+  0%, 100% { transform: skewY(-4deg) scaleX(1); }
+  50% { transform: skewY(4deg) scaleX(0.96); }
+}
+
+@keyframes flag-fold {
+  from { background-position: 200% 0, 0 0; }
+  to { background-position: 0% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flag-cloth { animation: none; }
+}

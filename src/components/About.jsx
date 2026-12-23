@@ -20,7 +20,7 @@ import {
 } from "simple-icons";
 
 import { styles } from "../styles";
-import { services, profile } from "../constants";
+import { useLanguage } from "../i18n";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 import { FeatureIcon } from "./icons/feature";
@@ -111,11 +111,13 @@ const ServiceCard = ({ index, title, text, icon, color, logos }) => {
   );
 };
 
-const About = () => (
+const About = () => {
+  const { t, content: { services, profile } } = useLanguage();
+  return (
   <>
     <motion.div variants={textVariant()}>
-      <p className={styles.sectionSubText}>Introduction</p>
-      <h2 className={styles.sectionHeadText}>Overview.</h2>
+      <p className={styles.sectionSubText}>{t.about.sub}</p>
+      <h2 className={styles.sectionHeadText}>{t.about.head}</h2>
     </motion.div>
 
     <motion.div variants={fadeIn("", "", 0.1, 1)} className="mt-6 max-w-3xl space-y-4">
@@ -128,10 +130,11 @@ const About = () => (
 
     <div className="mt-14 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
       {services.map((s, i) => (
-        <ServiceCard key={s.title} index={i} {...s} />
+        <ServiceCard key={s.icon} index={i} {...s} />
       ))}
     </div>
   </>
-);
+  );
+};
 
 export default SectionWrapper(About, "about");
