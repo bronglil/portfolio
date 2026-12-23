@@ -17,6 +17,9 @@
   --amber: 252 211 77;
   --emerald: 110 231 183;
   --rose: 253 164 175;
+  --ball-1: 255 255 255;
+  --ball-2: 230 232 238;
+  --ball-3: 164 169 180;
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -31,6 +34,9 @@
   --amber: 138 77 4;
   --emerald: 4 100 72;
   --rose: 180 20 58;
+  --ball-1: 255 255 255;
+  --ball-2: 216 221 229;
+  --ball-3: 150 158 172;
 }
 
 body { background-color: rgb(var(--primary)); }

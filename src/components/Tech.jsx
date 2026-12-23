@@ -276,9 +276,9 @@ const Tech = () => {
       {flat ? (
         <svg width="0" height="0" className="absolute" aria-hidden="true">
           <radialGradient id="ball" cx="38%" cy="32%" r="75%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="65%" stopColor="#ece8df" />
-            <stop offset="100%" stopColor="#b9b4aa" />
+            <stop offset="0%" stopColor="rgb(var(--ball-1))" />
+            <stop offset="65%" stopColor="rgb(var(--ball-2))" />
+            <stop offset="100%" stopColor="rgb(var(--ball-3))" />
           </radialGradient>
         </svg>
       ) : (
