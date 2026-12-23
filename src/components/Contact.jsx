@@ -20,7 +20,7 @@ const PUBLIC_KEY = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
 const EMAILJS_READY = Boolean(SERVICE && TEMPLATE && PUBLIC_KEY);
 
 const inputClass =
-  "bg-tertiary py-3.5 px-5 placeholder:text-secondary/70 text-white rounded-lg outline-none border border-white/5 focus:border-[#915EFF]/70 font-medium transition-colors";
+  "bg-tertiary py-3.5 px-5 placeholder:text-secondary/70 text-ink rounded-lg outline-none border border-ink/5 focus:border-[#915EFF]/70 font-medium transition-colors";
 
 const Contact = () => {
   const { t } = useLanguage();
@@ -76,28 +76,28 @@ const Contact = () => {
         <h3 className={styles.sectionHeadText}>{c.head}</h3>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={`mailto:${profile.email}`} className={`${styles.chip} inline-flex items-center gap-2 hover:text-white`}>
+          <a href={`mailto:${profile.email}`} className={`${styles.chip} inline-flex items-center gap-2 hover:text-ink`}>
             <MailIcon width={16} height={16} /> {profile.email}
           </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" className={`${styles.chip} inline-flex items-center gap-2 hover:text-white`}>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className={`${styles.chip} inline-flex items-center gap-2 hover:text-ink`}>
             <LinkedinIcon width={16} height={16} /> LinkedIn
           </a>
-          <a href={profile.github} target="_blank" rel="noreferrer" className={`${styles.chip} inline-flex items-center gap-2 hover:text-white`}>
+          <a href={profile.github} target="_blank" rel="noreferrer" className={`${styles.chip} inline-flex items-center gap-2 hover:text-ink`}>
             <GithubIcon width={16} height={16} /> GitHub
           </a>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-6">
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">{c.name}</span>
+            <span className="text-ink font-medium mb-2">{c.name}</span>
             <input required type="text" name="name" value={form.name} onChange={handleChange} placeholder={c.namePlaceholder} className={inputClass} />
           </label>
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">{c.email}</span>
+            <span className="text-ink font-medium mb-2">{c.email}</span>
             <input required type="email" name="email" value={form.email} onChange={handleChange} placeholder={c.emailPlaceholder} className={inputClass} />
           </label>
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">{c.message}</span>
+            <span className="text-ink font-medium mb-2">{c.message}</span>
             <textarea required rows={6} name="message" value={form.message} onChange={handleChange} placeholder={c.messagePlaceholder} className={inputClass} />
           </label>
 

@@ -251,7 +251,7 @@ const Tech = () => {
             variants={fadeIn("up", "spring", (i % 2) * 0.12, 0.6)}
             className={`${styles.card} p-5 sm:p-6 ${i === 0 || i === 3 ? "md:col-span-2" : ""}`}
           >
-            <h3 className="text-white font-bold text-[17px]">{content.skillGroup(g.group)}</h3>
+            <h3 className="text-ink font-bold text-[17px]">{content.skillGroup(g.group)}</h3>
 
             {/* Placeholders: the 3D layer draws a ball on each (logo or tag) */}
             <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-4">

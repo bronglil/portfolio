@@ -34,7 +34,7 @@ const ProjectCard = ({ index, name, context, description, tags, image, icon, acc
           className="w-full h-full flex items-center justify-center project-grid"
           style={{
             "--tint": TINTS[accent],
-            background: `radial-gradient(circle at 30% 20%, ${TINTS[accent]}55, transparent 60%), linear-gradient(135deg, ${TINTS[accent]}22, #0b0a24 75%)`,
+            background: `radial-gradient(circle at 30% 20%, ${TINTS[accent]}55, transparent 60%), linear-gradient(135deg, ${TINTS[accent]}22, rgb(var(--surface)) 75%)`,
           }}
         >
           <div
@@ -59,7 +59,7 @@ const ProjectCard = ({ index, name, context, description, tags, image, icon, acc
     </div>
     <div className="p-5 flex flex-col flex-1">
       <p className="text-[12px] uppercase tracking-[0.15em] text-teal-300">{context}</p>
-      <h3 className="mt-1 text-white font-bold text-[19px] leading-snug">{name}</h3>
+      <h3 className="mt-1 text-ink font-bold text-[19px] leading-snug">{name}</h3>
       <p className="mt-2 text-secondary text-[14px] leading-[22px] flex-1">{description}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {tags.map((t) => (
@@ -99,8 +99,8 @@ const Works = () => {
           onClick={() => setFilter(id)}
           className={`rounded-full px-4 py-1.5 text-[14px] font-medium border transition-colors ${
             filter === id
-              ? "bg-[#915EFF] border-[#915EFF] text-white"
-              : "border-white/15 text-secondary hover:text-white hover:border-white/40"
+              ? "bg-[#7c47f5] border-[#7c47f5] text-white"
+              : "border-ink/20 text-secondary hover:text-ink hover:border-ink/40"
           }`}
         >
           {t.projects.filters[id]}

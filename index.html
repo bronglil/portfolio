@@ -4,8 +4,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050816" />
+    <meta name="theme-color" content="#141517" />
     <title>Sajid · Software &amp; AI Engineer</title>
+    <script>
+      // Dark or light before the first paint: the visitor's own choice, else
+      // their system setting (src/theme keeps it up to date afterwards).
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+        if (t === "light") document.querySelector('meta[name="theme-color"]').content = "#e6e9eb";
+      })();
+    </script>
     <script>
       // Ask for the visitor's default language straight away, while the app is
       // still downloading (used by src/i18n; skipped if they already chose one).

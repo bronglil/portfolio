@@ -86,7 +86,7 @@ const OverviewVisit = ({ services, renderCard }) => {
   const radius = width * 0.95;
   const { color } = services[stop];
 
-  const arrow = "w-11 h-11 shrink-0 rounded-full border border-white/15 bg-white/5 text-white flex items-center justify-center transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white";
+  const arrow = "w-11 h-11 shrink-0 rounded-full border border-ink/20 bg-ink/5 text-ink flex items-center justify-center transition-colors hover:bg-ink/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink";
 
   return (
     <div role="group" aria-roledescription="carousel" aria-label={t.about.visit}>
@@ -143,11 +143,11 @@ const OverviewVisit = ({ services, renderCard }) => {
             aria-label={s.title}
             aria-current={i === stop}
             title={s.title}
-            className="w-11 h-11 rounded-2xl flex items-center justify-center text-white transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="w-11 h-11 rounded-2xl flex items-center justify-center text-white transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
             style={
               i === stop
                 ? { background: `linear-gradient(135deg, ${s.color}, ${s.color}88)`, boxShadow: `0 8px 24px -8px ${s.color}` }
-                : { background: "rgba(255,255,255,0.05)", color: s.color }
+                : { background: "rgb(var(--ink) / 0.07)", color: s.color }
             }
           >
             <FeatureIcon name={s.icon} size={20} />

@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 
 import App from "./App";
 import { LanguageProvider, detectLanguage } from "./i18n";
+import { ThemeProvider } from "./theme";
 import "./index.css";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
@@ -11,9 +12,11 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 detectLanguage().then((lang) =>
   root.render(
     <React.StrictMode>
-      <LanguageProvider initial={lang}>
-        <App />
-      </LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider initial={lang}>
+          <App />
+        </LanguageProvider>
+      </ThemeProvider>
     </React.StrictMode>
   )
 );

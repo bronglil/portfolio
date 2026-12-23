@@ -64,7 +64,7 @@ const ServiceCard = ({ title, text, icon, color, logos }) => {
     >
       <div
         onMouseMove={onMove}
-        className="visit-layers relative h-full rounded-3xl bg-[#0d0b24] p-5 sm:p-6"
+        className="visit-layers relative h-full rounded-3xl bg-surface p-5 sm:p-6"
         style={{ "--c": color }}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
@@ -84,10 +84,10 @@ const ServiceCard = ({ title, text, icon, color, logos }) => {
           >
             <FeatureIcon name={icon} size={28} />
           </div>
-          <h3 className="visit-mid mt-4 text-white text-[18px] font-bold leading-snug">{title}</h3>
+          <h3 className="visit-mid mt-4 text-ink text-[18px] font-bold leading-snug">{title}</h3>
           <p className="visit-near mt-2 mb-5 text-secondary text-[14px] leading-[23px]">{text}</p>
 
-          <div className="visit-mid mt-auto pt-4 border-t border-white/10 flex flex-wrap gap-2">
+          <div className="visit-mid mt-auto pt-4 border-t border-ink/10 flex flex-wrap gap-2">
             {logos.map((slug) => {
               const l = LOGOS[slug];
               if (!l) return null;
@@ -96,7 +96,7 @@ const ServiceCard = ({ title, text, icon, color, logos }) => {
                 <span
                   key={slug}
                   title={name}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/10 pl-1 pr-2.5 py-1 text-[12px] text-white-100 transition-colors hover:border-white/30"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.06] border border-ink/10 pl-1 pr-2.5 py-1 text-[12px] text-white-100 transition-colors hover:border-ink/30"
                 >
                   <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
                     <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">

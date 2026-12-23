@@ -2,13 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colours of the two modes, as "r g b" so Tailwind can add opacity. Graphite
+   and silver, like a car studio, with violet and teal as the accents. */
+:root {
+  color-scheme: dark;
+  --primary: 20 21 23;
+  --secondary: 172 175 183;
+  --tertiary: 34 36 40;
+  --surface: 27 28 32;
+  --ink: 255 255 255;
+  --ink-soft: 240 241 243;
+  --accent: 169 137 255;
+  --teal: 94 234 212;
+  --amber: 252 211 77;
+  --emerald: 110 231 183;
+  --rose: 253 164 175;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --primary: 230 233 235;
+  --secondary: 74 78 87;
+  --tertiary: 247 248 249;
+  --surface: 250 251 252;
+  --ink: 23 24 28;
+  --ink-soft: 45 48 55;
+  --accent: 104 56 214;
+  --teal: 11 98 92;
+  --amber: 138 77 4;
+  --emerald: 4 100 72;
+  --rose: 180 20 58;
+}
+
+body { background-color: rgb(var(--primary)); }
+
+/* The studio behind the page: a soft light from above, darker at the edges. */
+.studio {
+  background:
+    radial-gradient(90% 60% at 62% 0%, rgb(255 255 255 / 0.09), transparent 70%),
+    radial-gradient(70% 50% at 10% 100%, rgb(94 98 118 / 0.22), transparent 70%),
+    linear-gradient(165deg, #121315 0%, #1d1e21 45%, #2a2b2e 100%);
+}
+[data-theme="light"] .studio {
+  background:
+    radial-gradient(80% 60% at 55% 10%, rgb(255 255 255 / 0.95), transparent 70%),
+    radial-gradient(70% 50% at 10% 100%, rgb(176 180 200 / 0.45), transparent 70%),
+    linear-gradient(165deg, #eceeef 0%, #dfe2e5 50%, #cdd1d6 100%);
+}
+
+/* The menu icon files are white. */
+[data-theme="light"] .menu-icon { filter: invert(1); }
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
   scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
 .hash-span {
@@ -204,8 +253,8 @@
 /* Outlined, gradient-faded text for the rotating role in the hero */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(94, 234, 212, 0.85);
-  background: linear-gradient(to bottom, rgba(94, 234, 212, 0.9), rgba(94, 234, 212, 0.05));
+  -webkit-text-stroke: 1.5px rgb(var(--teal) / 0.85);
+  background: linear-gradient(to bottom, rgb(var(--teal) / 0.9), rgb(var(--teal) / 0.05));
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -218,8 +267,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgb(var(--ink) / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ink) / 0.06) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
   -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);

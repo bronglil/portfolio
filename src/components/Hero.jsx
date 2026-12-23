@@ -38,7 +38,7 @@ const RoleRotator = ({ roles }) => {
           className="absolute inset-0 whitespace-nowrap"
         >
           <span className="block text-outline">{first}</span>
-          <span className="block text-white">{rest.join(" ")}</span>
+          <span className="block text-ink">{rest.join(" ")}</span>
         </motion.span>
       </AnimatePresence>
     </span>
@@ -84,10 +84,10 @@ const Hero = () => {
           className="relative z-20 lg:w-[32%] lg:pl-10"
         >
           <p className="text-teal-300 text-[20px] sm:text-[26px] tracking-wide">{t.hero.hello}</p>
-          <h1 className="text-white font-semibold uppercase tracking-[0.04em] leading-[0.95] text-[56px] sm:text-[80px] xl:text-[96px]">
+          <h1 className="text-ink font-semibold uppercase tracking-[0.04em] leading-[0.95] text-[56px] sm:text-[80px] xl:text-[96px]">
             {profile.name}
           </h1>
-          <p className="lg:hidden mt-2 text-white text-[20px] font-semibold">{content.profile.role}</p>
+          <p className="lg:hidden mt-2 text-ink text-[20px] font-semibold">{content.profile.role}</p>
           <p className="mt-4 text-secondary text-[15px] sm:text-[16px] leading-[26px] max-w-sm">
             {content.profile.tagline}
           </p>
@@ -131,15 +131,14 @@ const Hero = () => {
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut", delay: 0.15 }}
-            className="relative h-[44svh] sm:h-[54svh] lg:h-[66svh] max-h-[640px] max-w-[86vw] lg:max-w-[34vw] aspect-[579/659]"
+            className="relative h-[44svh] sm:h-[54svh] lg:h-[66svh] max-h-[640px] max-w-[86vw] lg:max-w-[34vw] aspect-[579/659] drop-shadow-[0_0_35px_rgba(45,212,191,0.35)]"
           >
             <img
               src={sajid}
               alt={t.hero.portrait}
-              className="w-full h-full object-contain object-bottom drop-shadow-[0_0_35px_rgba(45,212,191,0.35)]"
+              className="w-full h-full object-contain object-bottom [mask-image:linear-gradient(to_top,transparent,black_25%)]"
               draggable={false}
             />
-            <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-primary to-transparent" />
           </motion.div>
         </div>
 
@@ -169,7 +168,7 @@ const Hero = () => {
               target={href.startsWith("http") || href.endsWith(".pdf") ? "_blank" : undefined}
               rel="noreferrer"
               aria-label={label}
-              className="text-white/70 hover:text-teal-300 transition-colors"
+              className="text-ink/70 hover:text-teal-300 transition-colors"
             >
               <Icon />
             </a>
@@ -181,7 +180,7 @@ const Hero = () => {
         href={CV_URL}
         target="_blank"
         rel="noreferrer"
-        className="absolute right-8 bottom-10 z-20 hidden lg:inline-flex items-center gap-2 text-white/50 hover:text-white tracking-[0.3em] text-[14px] transition-colors"
+        className="absolute right-8 bottom-10 z-20 hidden lg:inline-flex items-center gap-2 text-ink/70 hover:text-ink tracking-[0.3em] text-[14px] transition-colors"
       >
         {t.hero.resume} <FileIcon width={16} height={16} />
       </a>

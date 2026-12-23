@@ -6,6 +6,7 @@ export const ui = {
     description:
       "Sajid, Software & AI Engineer in Dinan, Brittany, France. Computer vision, GIS development and full-stack web. MSc AI & IoT, École des Mines and Université Jean Monnet.",
     language: "Language",
+    theme: { light: "Switch to light mode", dark: "Switch to dark mode" },
     nav: { cv: "Download CV", open: "Open menu", close: "Close menu" },
     hero: {
       hello: "Hello! I'm",
@@ -64,6 +65,7 @@ export const ui = {
     description:
       "Sajid, ingénieur logiciel et IA à Dinan, en Bretagne. Vision par ordinateur, développement SIG et web full-stack. Master IA et IoT, École des Mines et Université Jean Monnet.",
     language: "Langue",
+    theme: { light: "Passer en mode clair", dark: "Passer en mode sombre" },
     nav: { cv: "Mon CV", open: "Ouvrir le menu", close: "Fermer le menu" },
     hero: {
       hello: "Bonjour\u00a0! Moi,\u00a0c'est",

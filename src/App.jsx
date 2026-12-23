@@ -8,7 +8,8 @@ const StarsCanvas = lazy(() => import("./components/canvas/Stars"));
 // Order: who I am → where I worked → what I studied → what I
 // built → what I use → get in touch.
 const App = () => (
-  <div className="relative z-0 bg-primary overflow-x-clip">
+  <div className="relative z-0 overflow-x-clip">
+    <div className="studio fixed inset-0 -z-10" aria-hidden="true" />
     <Navbar />
     <Hero />
     <About />
