@@ -29,6 +29,7 @@ export const ui = {
       awardAlt: "GB Tech Hackathon winners",
       languages: "Languages",
       interests: "Interests",
+      knowledge: "Knowledge",
     },
     projects: {
       sub: "My work",
@@ -88,6 +89,7 @@ export const ui = {
       awardAlt: "Vainqueurs du GB Tech Hackathon",
       languages: "Langues",
       interests: "Centres d'intérêt",
+      knowledge: "Connaissances",
     },
     projects: {
       sub: "Mes réalisations",

@@ -339,3 +339,14 @@ body { background-color: rgb(var(--primary)); }
   from { transform: rotate(-26deg); }
   to { transform: rotate(26deg); }
 }
+.graduate .gown { transition: color 0.6s; }
+.graduate .twinkle { animation: twinkle 1.6s ease-in-out infinite; }
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.4); opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graduate .twinkle { animation: none; }
+}

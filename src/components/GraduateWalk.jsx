@@ -1,15 +1,15 @@
-import { useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useSpring } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useSpring } from "framer-motion";
 
 import useTimelineScroll from "../utils/useTimelineScroll";
 
-// A graduate who walks along the Education timeline as the page scrolls, with
-// one cap on their head per degree earned so far: one at the Bachelor (bottom),
-// all of them at the newest degree (top). They stand on top of the degree
-// badges and walk behind them, where a cap is put on or taken off.
+// A graduate who walks down the Education timeline as the page scrolls and
+// grows with every degree: on reaching a badge a new cap drops on, the gown
+// takes that degree's colour, and they get a little taller. The second degree
+// adds a gold stole, the last one a glow with stars.
 
-const BADGE_TOP = 8; // from the top of a degree to its badge
-const BEHIND_BADGE = 58; // this far below a badge's top, the badge covers them
+const BADGE_TOP = 8; // from the top of a degree to its badge, where they stand
+const REACHED = 24; // a degree counts from this close to its badge
 
 const Cap = ({ color }) => (
   <svg viewBox="0 0 30 15" width="30" height="15" className="block overflow-visible">
@@ -20,52 +20,70 @@ const Cap = ({ color }) => (
   </svg>
 );
 
-const GraduateWalk = ({ degrees, colours }) => {
+const STAR = "M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1Z";
+
+// `colours`: one per degree, first degree first. `onLevel` gets the number of
+// degrees reached so far.
+const GraduateWalk = ({ degrees, colours, onLevel }) => {
   const reducedMotion = useReducedMotion();
-  const { box, travelled, stops, start, down, moving } = useTimelineScroll(degrees, BADGE_TOP);
+  const { box, travelled, stops, start, length, down, moving } = useTimelineScroll(degrees, BADGE_TOP);
   const y = useSpring(travelled, { stiffness: 120, damping: 24 });
   const [walked, setWalked] = useState(0);
   useMotionValueEvent(y, "change", (v) => setWalked(Math.round(v)));
 
-  // Degrees at or below the graduate are earned. Newest first in the list, so
-  // the oldest cap goes on first and the newest one is on top.
-  const at = reducedMotion ? 0 : walked;
-  const earned = stops.map((s, i) => ({ i, on: at <= s - start + BEHIND_BADGE })).filter((d) => d.on || d.i === stops.length - 1);
+  const count = colours.length;
+  const reached = stops.filter((s) => walked >= s - start - REACHED).length;
+  const level = reducedMotion ? count : Math.max(1, reached);
+  useEffect(() => onLevel(level), [level, onLevel]);
+
+  const gown = colours[level - 1];
+  const top = level === count;
 
   return (
     <div ref={box} aria-hidden="true" className="pointer-events-none absolute left-6 sm:left-7 w-0" style={{ top: start }}>
       {stops.length > 0 && (
-        <motion.div className="absolute bottom-0 left-0" style={{ y: reducedMotion ? 0 : y }}>
-          <div className={`graduate absolute bottom-0 -left-[15px] w-[30px] origin-bottom scale-125 ${moving && !reducedMotion ? "is-walking" : ""}`}>
+        <motion.div className="absolute bottom-0 left-0" style={{ y: reducedMotion ? length : y }}>
+          <div
+            data-level={level}
+            className={`graduate absolute bottom-0 -left-[15px] w-[30px] origin-bottom transition-[transform,filter] duration-500 ${moving && !reducedMotion ? "is-walking" : ""}`}
+            style={{ transform: `scale(${1.05 + level * 0.12})`, filter: level > 1 ? `drop-shadow(0 0 ${level * 3}px ${gown})` : "none" }}
+          >
             <div className="flex flex-col items-center">
-              <AnimatePresence initial={false}>
-                {earned.map(({ i }) => (
+              {/* newest on top; caps not earned yet wait unseen above the head */}
+              {colours
+                .map((color, i) => (
                   <motion.div
                     key={i}
-                    data-cap
+                    data-cap={i < level ? "on" : "off"}
                     className="-mb-[8px] relative"
-                    style={{ zIndex: stops.length - i }}
-                    initial={{ opacity: 0, y: -14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -14 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                    style={{ zIndex: i + 1 }}
+                    initial={false}
+                    animate={i < level ? { opacity: 1, y: 0, rotate: 0 } : { opacity: 0, y: -34, rotate: -25 }}
+                    transition={{ type: "spring", stiffness: 220, damping: 14, opacity: { duration: 0.25 } }}
                   >
-                    <Cap color={colours[i % colours.length]} />
+                    <Cap color={color} />
                   </motion.div>
-                ))}
-              </AnimatePresence>
+                ))
+                .reverse()}
             </div>
-            <svg viewBox="0 0 30 40" width="30" height="40" className="mt-[4px] block text-ink" style={{ transform: down ? "none" : "scaleX(-1)" }}>
+            <svg viewBox="0 0 30 40" width="30" height="40" className="mt-[4px] block text-ink overflow-visible" style={{ transform: down ? "none" : "scaleX(-1)" }}>
               <g stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" fill="none">
                 <path className="leg leg-back" d="M15 27v10.5h2.5" opacity="0.65" />
                 <path className="leg leg-front" d="M15 27v10.5h2.5" />
               </g>
-              <path className="arm arm-back" d="M15 16v9" stroke="#6a35e0" strokeWidth="3.2" strokeLinecap="round" />
-              <path d="M11.5 13h7l3 17.5H8.5Z" fill="#7c47f5" />
-              <path d="M13 13l2 5 2-5" fill="none" stroke="#fbbf24" strokeWidth="1.3" />
-              <path className="arm arm-front" d="M15 16v9" stroke="#a98bff" strokeWidth="3.2" strokeLinecap="round" />
+              <g className="gown" style={{ color: gown }}>
+                <path className="arm arm-back" d="M15 16v9" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" style={{ filter: "brightness(0.6)" }} />
+                <path d="M11.5 13h7l3 17.5H8.5Z" fill="currentColor" />
+                <path className="arm arm-front" d="M15 16v9" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" style={{ filter: "brightness(0.75)" }} />
+              </g>
+              <path className="transition-opacity duration-500" d="M12.5 13l1 12M17.5 13l-1 12" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" opacity={level > 1 ? 1 : 0} />
               <circle cx="15" cy="7.5" r="5.5" fill="#e8b48f" />
               <circle cx="17.5" cy="7.5" r="0.9" fill="#23242a" />
+              <g className="transition-opacity duration-700" fill="#fbbf24" opacity={top ? 1 : 0}>
+                <g transform="translate(-1 12)"><path className="twinkle" d={STAR} /></g>
+                <g transform="translate(31 4)"><path className="twinkle [animation-delay:-0.6s]" d={STAR} /></g>
+                <g transform="translate(29 23) scale(.7)"><path className="twinkle [animation-delay:-1.1s]" d={STAR} /></g>
+              </g>
             </svg>
           </div>
         </motion.div>
