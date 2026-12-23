@@ -2,8 +2,11 @@ import { uConnect, envoy, mhtc, envoyFE, invyceFE, hackathonFE } from "../assets
 
 // Everything on the site comes from this file, so updating the CV means
 // updating this file (and replacing public/Sajid_CV.pdf).
+// The PDF keeps its short address because it is linked from sent applications;
+// CV_FILE_NAME is the name visitors get when they download it.
 
 export const CV_URL = "/Sajid_CV.pdf";
+export const CV_FILE_NAME = "Sajid_CV_Software_AI_Engineer.pdf";
 
 
 export const profile = {
@@ -36,7 +39,7 @@ export const navLinks = [
 export const services = [
   {
     title: "AI & Computer Vision",
-    text: "YOLO detection, tracking and custom-trained classifiers, PyTorch and TensorFlow.",
+    text: "YOLO detection, multi-object tracking, OpenCV, PyTorch and TensorFlow.",
     icon: "vision",
     color: "#a855f7",
     logos: ["python", "pytorch", "tensorflow", "scikitlearn"],
@@ -73,11 +76,12 @@ export const experiences = [
     icon: mhtc,
     iconBg: "#ffffff",
     iconScale: "88%",
-    date: "03/2026 – Present",
+    date: "08/2026 – Present",
+    earlier: "Before that: Software Development Intern (Master's internship), 03/2026 – 08/2026",
     location: { city: "Saint-Hélen", country: "France", flag: "🇫🇷", countryId: "250", lat: 48.47, lon: -1.96 },
     points: [
       ["D-TRO Parking Survey Plugin", "built a QGIS plugin that enables parking surveys for Digital Traffic Regulation Orders (D-TRO) in the United Kingdom."],
-      ["Pedestrian & Vehicle Counting Tool", "built an in-house application using YOLO, custom-trained for LGV and OGV goods vehicles, to count pedestrians, cars, goods vehicles, motorcycles and pedal cycles with 89% accuracy."],
+      ["Traffic Video Counting Tool", "built an in-house application using YOLO detection and multi-object tracking to count cars, vans, goods vehicles, buses, motorcycles and pedal cycles by type and direction, with a Python, FastAPI and OpenCV backend tested automatically on real footage."],
       ["QGIS Plugin Development", "developed and maintained QGIS plugins with Python and PyQt, compatible across multiple QGIS and Qt versions."],
       ["Containerised GIS Environments", "built Docker-based GIS environments and managed geospatial data workflows with PostgreSQL/PostGIS."],
       ["Open-Source GIS Tools", "extended and optimised open-source GIS tools for transport management, automating spatial data processing and analysis."],
@@ -147,12 +151,12 @@ export const education = [
 // `kind` drives the Work / Research filter on the site.
 export const projects = [
   {
-    name: "Pedestrian & Vehicle Counting Tool",
+    name: "Traffic Video Counting Tool",
     kind: "work",
     context: "MHTC · 2026",
     description:
-      "In-house app that counts pedestrians, cars, goods vehicles, motorcycles and pedal cycles from survey video, with YOLO custom-trained for UK LGV and OGV classes. 89% accuracy.",
-    tags: ["YOLO", "Python", "object detection", "Docker"],
+      "In-house app that counts cars, vans, goods vehicles, buses, motorcycles and pedal cycles from survey video, by type and direction, using YOLO detection and multi-object tracking.",
+    tags: ["YOLO", "FastAPI", "OpenCV", "object tracking", "Docker"],
     icon: "car",
     accent: "emerald",
   },
@@ -171,7 +175,7 @@ export const projects = [
     kind: "research",
     context: "Master 2 R&D project · 2025–26",
     description:
-      "Combining large language models and knowledge graphs for semantic interoperability in smart manufacturing.",
+      "Co-written review paper on combining large language models and knowledge graphs for semantic interoperability in smart manufacturing.",
     tags: ["LLMs", "knowledge graphs", "semantic web"],
     icon: "llm",
     accent: "violet",
@@ -274,12 +278,12 @@ export const skills = [
   {
     group: "AI & ML",
     logos: ["python", "pytorch", "tensorflow", "scikitlearn", "keras", "numpy"],
-    items: ["Machine Learning", "Deep Learning", "Neural Networks", "YOLO", "Object Detection", "Digital Image Processing", "NLP", "LLMs", "SLMs", "Neural Collaborative Filtering", "Q-Learning", "Multi-Agent Systems (JaCaMo)", "Repast Simphony", "Statistics", "Matplotlib"],
+    items: ["Machine Learning", "Deep Learning", "Neural Networks", "YOLO", "Object Detection", "Object Tracking", "OpenCV", "Digital Image Processing", "NLP", "LLMs", "SLMs", "LangChain (practice)", "Neural Collaborative Filtering", "Q-Learning", "Multi-Agent Systems (JaCaMo)", "Repast Simphony", "Statistics", "Matplotlib"],
   },
   {
     group: "Semantic Web",
     logos: ["semanticweb", "neo4j"],
-    items: ["RDF", "SPARQL", "OWL", "Ontologies", "Knowledge Graphs", "Linked Data", "SHACL", "Triplestores", "schema.org"],
+    items: ["RDF", "SPARQL", "OWL", "Ontologies", "Knowledge Graphs", "Linked Data", "SHACL", "Triplestores", "Apache Jena", "schema.org"],
   },
   {
     group: "GIS Development",
@@ -289,7 +293,7 @@ export const skills = [
   {
     group: "Web Development",
     logos: ["javascript", "typescript", "react", "vuedotjs", "tailwindcss", "nodedotjs", "express", "springboot", "stripe"],
-    items: ["React Query", "Context API", "REST APIs", "INVERS (vehicle telematics)"],
+    items: ["React Query", "Context API", "REST APIs", "FastAPI", "SQLAlchemy", "INVERS (vehicle telematics)"],
   },
   {
     group: "Data Engineering",
