@@ -7,6 +7,7 @@ import { useLanguage } from "../i18n";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 import { flagUrl } from "../utils/flags";
+import FlightPath from "./FlightPath";
 import { ArrowIcon } from "./icons";
 
 const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
@@ -133,7 +134,7 @@ const Experience = () => {
 
         {/* Timeline */}
         <div className="relative z-10 flex-1 flex flex-col gap-10">
-          <div className="absolute left-6 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#915EFF] via-teal-400/60 to-transparent" />
+          <FlightPath cards={cards} />
           {experiences.map((experience, index) => (
             <ExperienceCard
               key={experience.company_name}
