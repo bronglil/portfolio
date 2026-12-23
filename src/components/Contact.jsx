@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
+import WhenVisible from "./canvas/WhenVisible";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
 import { profile, experiences } from "../constants";
@@ -117,9 +118,13 @@ const Contact = () => {
 
       <motion.div variants={slideIn("right", "tween", 0.2, 1)} className="relative xl:flex-1 xl:h-auto md:h-[550px] h-[340px]">
         <div className="pointer-events-none absolute inset-[15%] rounded-full bg-[#915EFF]/25 blur-[80px]" />
-        <Suspense fallback={null}>
-          <JourneyGlobe stops={STOPS} home={home} />
-        </Suspense>
+        <WhenVisible>
+          {(visible) => (
+            <Suspense fallback={null}>
+              <JourneyGlobe stops={STOPS} home={home} visible={visible} />
+            </Suspense>
+          )}
+        </WhenVisible>
       </motion.div>
     </div>
   );

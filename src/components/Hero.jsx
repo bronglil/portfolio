@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 import { styles } from "../styles";
+import WhenVisible from "./canvas/WhenVisible";
 import { profile, CV_URL, experiences } from "../constants";
 import { useLanguage } from "../i18n";
 
@@ -71,22 +72,22 @@ const Hero = () => {
         aria-hidden
         animate={{ y: [0, -18, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-[22%] right-[12%] w-10 h-10 rounded-full bg-[#d8b4fe] shadow-[0_0_40px_10px_rgba(216,180,254,0.45)] hidden md:block"
+        className="pointer-events-none absolute top-[22%] right-[12%] w-10 h-10 rounded-full bg-[#d8b4fe] shadow-[0_0_40px_10px_rgba(216,180,254,0.45)] hidden lg:block"
       />
 
-      <div className={`relative max-w-7xl mx-auto ${styles.paddingX} min-h-[100svh] pt-28 md:pt-0 flex flex-col md:flex-row md:items-center`}>
+      <div className={`relative max-w-7xl mx-auto ${styles.paddingX} min-h-[100svh] pt-28 lg:pt-0 flex flex-col lg:flex-row lg:items-center`}>
         {/* Left: name */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative z-20 md:w-[32%] md:pl-10"
+          className="relative z-20 lg:w-[32%] lg:pl-10"
         >
           <p className="text-teal-300 text-[20px] sm:text-[26px] tracking-wide">{t.hero.hello}</p>
-          <h1 className="text-white font-semibold uppercase tracking-[0.04em] leading-[0.95] text-[56px] sm:text-[80px] lg:text-[96px]">
+          <h1 className="text-white font-semibold uppercase tracking-[0.04em] leading-[0.95] text-[56px] sm:text-[80px] xl:text-[96px]">
             {profile.name}
           </h1>
-          <p className="md:hidden mt-2 text-white text-[20px] font-semibold">{content.profile.role}</p>
+          <p className="lg:hidden mt-2 text-white text-[20px] font-semibold">{content.profile.role}</p>
           <p className="mt-4 text-secondary text-[15px] sm:text-[16px] leading-[26px] max-w-sm">
             {content.profile.tagline}
           </p>
@@ -105,7 +106,7 @@ const Hero = () => {
         </motion.div>
 
         {/* Centre: portrait */}
-        <div className="relative z-10 flex-1 flex justify-center items-end self-stretch md:absolute md:inset-x-0 md:bottom-0 md:top-24 pointer-events-none mt-8 md:mt-0">
+        <div className="relative z-10 flex-1 flex justify-center items-end self-stretch lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-24 pointer-events-none mt-8 lg:mt-0">
           <motion.div
             style={{ x: glowX }}
             className="absolute bottom-[6%] w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] rounded-full bg-teal-400/30 blur-[90px]"
@@ -115,18 +116,22 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 0.75, scale: 1 }}
             transition={{ duration: 1.4, ease: "easeOut", delay: 0.3 }}
-            className="absolute bottom-[4%] md:bottom-[10%] w-[82vw] h-[82vw] max-w-[380px] max-h-[380px] sm:max-w-[520px] sm:max-h-[520px] md:w-[48vw] md:h-[48vw] md:max-w-[640px] md:max-h-[640px]"
+            className="absolute bottom-[4%] lg:bottom-[10%] w-[82vw] h-[82vw] max-w-[380px] max-h-[380px] sm:max-w-[520px] sm:max-h-[520px] lg:w-[48vw] lg:h-[48vw] lg:max-w-[640px] lg:max-h-[640px]"
           >
-            <Suspense fallback={null}>
-              <JourneyGlobe stops={STOPS} spin />
-            </Suspense>
+            <WhenVisible>
+              {(visible) => (
+                <Suspense fallback={null}>
+                  <JourneyGlobe stops={STOPS} spin visible={visible} />
+                </Suspense>
+              )}
+            </WhenVisible>
           </motion.div>
           <motion.div
             style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 900 }}
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut", delay: 0.15 }}
-            className="relative h-[44svh] sm:h-[54svh] md:h-[66svh] max-h-[640px] max-w-[86vw] md:max-w-[34vw] aspect-[579/659]"
+            className="relative h-[44svh] sm:h-[54svh] lg:h-[66svh] max-h-[640px] max-w-[86vw] lg:max-w-[34vw] aspect-[579/659]"
           >
             <img
               src={sajid}
@@ -143,11 +148,11 @@ const Hero = () => {
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-          className="relative z-20 hidden md:block md:ml-auto md:w-[30%] md:pl-6"
+          className="relative z-20 hidden lg:block lg:ml-auto lg:w-[30%] lg:pl-6"
         >
           <p className="text-teal-300 text-[24px] tracking-wide">{t.hero.roleIntro}</p>
           <div className={`font-bold uppercase leading-[1.1] ${
-              lang === "fr" ? "text-[22px] lg:text-[30px] xl:text-[42px]" : "text-[30px] lg:text-[38px] xl:text-[54px]"
+              lang === "fr" ? "text-[22px] lg:text-[30px] xl:text-[42px]" : "text-[30px] lg:text-[36px] xl:text-[50px]"
             }`}>
             <RoleRotator key={lang} roles={t.hero.roles} />
           </div>
@@ -156,7 +161,7 @@ const Hero = () => {
       </div>
 
       {/* Socials, vertical on the left like the reference */}
-      <ul className="absolute left-6 bottom-10 z-20 hidden md:flex flex-col gap-6">
+      <ul className="absolute left-6 bottom-10 z-20 hidden lg:flex flex-col gap-6">
         {socials.map(({ label, href, Icon }) => (
           <li key={label}>
             <a
@@ -176,7 +181,7 @@ const Hero = () => {
         href={CV_URL}
         target="_blank"
         rel="noreferrer"
-        className="absolute right-8 bottom-10 z-20 hidden md:inline-flex items-center gap-2 text-white/50 hover:text-white tracking-[0.3em] text-[14px] transition-colors"
+        className="absolute right-8 bottom-10 z-20 hidden lg:inline-flex items-center gap-2 text-white/50 hover:text-white tracking-[0.3em] text-[14px] transition-colors"
       >
         {t.hero.resume} <FileIcon width={16} height={16} />
       </a>

@@ -164,9 +164,9 @@ const Education = () => {
         </SideCard>
 
         <SideCard title={t.education.interests} icon="mountain" color="#22c55e" delay={0.3}>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(112px,1fr))] gap-3">
             {hobbies.map((h) => (
-              <div key={h.icon} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-center transition-colors hover:border-emerald-400/50">
+              <div key={h.icon} className="rounded-2xl border border-white/10 bg-white/[0.04] px-2 py-3 text-center transition-colors hover:border-emerald-400/50">
                 <div className="mx-auto w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
                   <FeatureIcon name={h.icon} size={20} />
                 </div>

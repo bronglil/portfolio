@@ -85,13 +85,17 @@ const Ball = ({ icon, anchor, hoveredRef, phase }) => {
 const SkillLayer = ({ container, icons }) => {
   const [anchors, setAnchors] = useState([]);
   const [visible, setVisible] = useState(false);
+  const [started, setStarted] = useState(false);
   const hoveredRef = useRef(null);
 
   useEffect(() => {
     const root = container.current;
     if (!root) return;
     setAnchors([...root.querySelectorAll("[data-skill-anchor]")]);
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => {
+      setVisible(e.isIntersecting);
+      if (e.isIntersecting) setStarted(true);
+    });
     io.observe(root);
     // hover is tracked on the HTML placeholders (the canvas ignores the mouse)
     const over = (e) => {
@@ -114,7 +118,7 @@ const SkillLayer = ({ container, icons }) => {
       style={{ display: visible ? "block" : "none" }}
       aria-hidden="true"
     >
-      <Canvas
+      {started && <Canvas
         orthographic
         camera={{ position: [0, 0, 500], zoom: 1, near: 0.1, far: 2000 }}
         dpr={[1, 2]}
@@ -130,7 +134,7 @@ const SkillLayer = ({ container, icons }) => {
             return icon ? <Ball key={a.dataset.skillAnchor + i} icon={icon} anchor={a} hoveredRef={hoveredRef} phase={i * 0.9} /> : null;
           })}
         </Suspense>
-      </Canvas>
+      </Canvas>}
     </div>
   );
 };
