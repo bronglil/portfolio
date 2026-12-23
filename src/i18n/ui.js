@@ -6,6 +6,7 @@ export const ui = {
     description:
       "Sajid, Software & AI Engineer in Dinan, Brittany, France. Computer vision, GIS development and full-stack web. MSc AI & IoT, École des Mines and Université Jean Monnet.",
     language: "Language",
+    theme: { light: "Switch to light mode", dark: "Switch to dark mode" },
     nav: { cv: "Download CV", open: "Open menu", close: "Close menu" },
     hero: {
       hello: "Hello! I'm",
@@ -18,7 +19,7 @@ export const ui = {
       degree: "MSc AI & IoT · École des Mines & Université Jean Monnet",
       resume: "RESUME",
     },
-    about: { sub: "Introduction", head: "Overview." },
+    about: { sub: "Introduction", head: "Overview.", visit: "What I do", previous: "Previous card", next: "Next card", hint: "Drag, swipe or pick a card to look around." },
     work: { sub: "Pakistan → United States → France", head: "Work Experience." },
     education: {
       sub: "Studies & recognition",
@@ -64,6 +65,7 @@ export const ui = {
     description:
       "Sajid, ingénieur logiciel et IA à Dinan, en Bretagne. Vision par ordinateur, développement SIG et web full-stack. Master IA et IoT, École des Mines et Université Jean Monnet.",
     language: "Langue",
+    theme: { light: "Passer en mode clair", dark: "Passer en mode sombre" },
     nav: { cv: "Mon CV", open: "Ouvrir le menu", close: "Fermer le menu" },
     hero: {
       hello: "Bonjour\u00a0! Moi,\u00a0c'est",
@@ -76,7 +78,7 @@ export const ui = {
       degree: "Master IA et IoT · École des Mines et Université Jean Monnet",
       resume: "MON CV",
     },
-    about: { sub: "Introduction", head: "Présentation." },
+    about: { sub: "Introduction", head: "Présentation.", visit: "Ce que je fais", previous: "Carte précédente", next: "Carte suivante", hint: "Faites glisser ou choisissez une carte pour explorer." },
     work: { sub: "Pakistan → États-Unis → France", head: "Expérience." },
     education: {
       sub: "Études et distinctions",

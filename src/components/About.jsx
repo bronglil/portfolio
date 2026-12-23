@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   siPython,
   siPytorch,
@@ -24,6 +24,7 @@ import { useLanguage } from "../i18n";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 import { FeatureIcon } from "./icons/feature";
+import OverviewVisit from "./OverviewVisit";
 
 const LOGOS = {
   python: siPython,
@@ -48,43 +49,45 @@ const LOGO_NAMES = { qgis: "QGIS", amazonwebservices: "AWS", espressif: "ESP32",
 
 // One Overview card: a gradient border in the card's colour, a glowing icon
 // badge, a large faint icon in the corner, a light that follows the mouse,
-// and the logos of the tools used.
-const ServiceCard = ({ index, title, text, icon, color, logos }) => {
+// and the logos of the tools used. On the 3D ring its parts float at different
+// depths (the `visit-*` classes, see index.css).
+const ServiceCard = ({ title, text, icon, color, logos }) => {
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
     e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
   return (
-    <motion.div
-      variants={fadeIn("up", "spring", index * 0.15, 0.75)}
-      className="group relative rounded-3xl p-[1px] transition-transform duration-500 hover:-translate-y-2"
+    <div
+      className="visit-layers group relative h-full rounded-3xl p-[1px]"
       style={{ background: `linear-gradient(140deg, ${color}cc, ${color}22 40%, rgba(255,255,255,0.06) 60%, ${color}66)` }}
     >
       <div
         onMouseMove={onMove}
-        className="service-card relative h-full overflow-hidden rounded-3xl bg-[#0d0b24] p-5 sm:p-6"
+        className="visit-layers relative h-full rounded-3xl bg-surface p-5 sm:p-6"
         style={{ "--c": color }}
       >
-        {/* soft colour glow in the corner and a light that follows the mouse */}
-        <div className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full blur-[70px] opacity-40 transition-opacity duration-500 group-hover:opacity-70" style={{ background: color }} />
-        <div className="service-spot pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-        {/* big faint icon */}
-        <div className="pointer-events-none absolute -bottom-6 -right-6 opacity-[0.07] transition-transform duration-700 group-hover:rotate-[-8deg] group-hover:scale-110" style={{ color }}>
-          <FeatureIcon name={icon} size={120} />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+          {/* soft colour glow in the corner and a light that follows the mouse */}
+          <div className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full blur-[70px] opacity-40 transition-opacity duration-500 group-hover:opacity-70" style={{ background: color }} />
+          <div className="service-spot pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          {/* big faint icon */}
+          <div className="pointer-events-none absolute -bottom-6 -right-6 opacity-[0.07] transition-transform duration-700 group-hover:rotate-[-8deg] group-hover:scale-110" style={{ color }}>
+            <FeatureIcon name={icon} size={120} />
+          </div>
         </div>
 
-        <div className="relative flex flex-col h-full">
+        <div className="visit-layers relative flex flex-col h-full">
           <div
-            className="w-14 h-14 rounded-2xl flex items-center justify-center text-white transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
+            className="visit-far w-14 h-14 rounded-2xl flex items-center justify-center text-white"
             style={{ background: `linear-gradient(135deg, ${color}, ${color}88)`, boxShadow: `0 10px 30px -8px ${color}` }}
           >
             <FeatureIcon name={icon} size={28} />
           </div>
-          <h3 className="mt-4 text-white text-[18px] font-bold leading-snug xl:min-h-[50px]">{title}</h3>
-          <p className="mt-2 text-secondary text-[14px] leading-[23px] xl:min-h-[92px]">{text}</p>
+          <h3 className="visit-mid mt-4 text-ink text-[18px] font-bold leading-snug">{title}</h3>
+          <p className="visit-near mt-2 mb-5 text-secondary text-[14px] leading-[23px]">{text}</p>
 
-          <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+          <div className="visit-mid mt-auto pt-4 border-t border-ink/10 flex flex-wrap gap-2">
             {logos.map((slug) => {
               const l = LOGOS[slug];
               if (!l) return null;
@@ -93,7 +96,7 @@ const ServiceCard = ({ index, title, text, icon, color, logos }) => {
                 <span
                   key={slug}
                   title={name}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/10 pl-1 pr-2.5 py-1 text-[12px] text-white-100 transition-colors hover:border-white/30"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.06] border border-ink/10 pl-1 pr-2.5 py-1 text-[12px] text-white-100 transition-colors hover:border-ink/30"
                 >
                   <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center">
                     <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
@@ -107,12 +110,13 @@ const ServiceCard = ({ index, title, text, icon, color, logos }) => {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
 const About = () => {
   const { t, content: { services, profile } } = useLanguage();
+  const reducedMotion = useReducedMotion();
   return (
   <>
     <motion.div variants={textVariant()}>
@@ -128,11 +132,17 @@ const About = () => {
       ))}
     </motion.div>
 
-    <div className="mt-14 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
-      {services.map((s, i) => (
-        <ServiceCard key={s.icon} index={i} {...s} />
-      ))}
-    </div>
+    <motion.div variants={fadeIn("up", "spring", 0.2, 0.9)} className="mt-6">
+      {reducedMotion ? (
+        <div className="mt-8 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          {services.map((s) => (
+            <ServiceCard key={s.icon} {...s} />
+          ))}
+        </div>
+      ) : (
+        <OverviewVisit services={services} renderCard={(s) => <ServiceCard {...s} />} />
+      )}
+    </motion.div>
   </>
   );
 };

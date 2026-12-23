@@ -4,6 +4,7 @@ import { styles } from "../styles";
 import { CV_URL, CV_FILE_NAME } from "../constants";
 import { useLanguage } from "../i18n";
 import LanguageSwitch from "./LanguageSwitch";
+import ThemeSwitch from "./ThemeSwitch";
 import { logo, menu, close } from "../assets";
 
 const Navbar = () => {
@@ -38,12 +39,12 @@ const Navbar = () => {
   }, []);
 
   const linkClass = (id) =>
-    `${active === id ? "text-white" : "text-secondary"} hover:text-white transition-colors`;
+    `${active === id ? "text-ink" : "text-secondary"} hover:text-ink transition-colors`;
 
   return (
     <nav
       className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-30 transition-colors ${
-        scrolled ? "bg-primary/90 backdrop-blur border-b border-white/5" : "bg-transparent"
+        scrolled ? "bg-primary/90 backdrop-blur border-b border-ink/5" : "bg-transparent"
       }`}
     >
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
@@ -56,7 +57,7 @@ const Navbar = () => {
           }}
         >
           <img src={logo} alt="" className="w-9 h-9 object-contain" />
-          <p className="text-white text-[18px] font-bold">
+          <p className="text-ink text-[18px] font-bold">
             Sajid
             <span className="xl:inline hidden text-secondary font-medium">
               {" "}
@@ -77,11 +78,15 @@ const Navbar = () => {
             </a>
           </li>
           <li>
+            <ThemeSwitch />
+          </li>
+          <li>
             <LanguageSwitch />
           </li>
         </ul>
 
-        <div className="lg:hidden flex flex-1 justify-end items-center gap-4">
+        <div className="lg:hidden flex flex-1 justify-end items-center gap-3">
+          <ThemeSwitch />
           <LanguageSwitch />
           <button
             type="button"
@@ -89,13 +94,13 @@ const Navbar = () => {
             aria-expanded={toggle}
             onClick={() => setToggle(!toggle)}
           >
-            <img src={toggle ? close : menu} alt="" className="w-[28px] h-[28px] object-contain" />
+            <img src={toggle ? close : menu} alt="" className="menu-icon w-[28px] h-[28px] object-contain" />
           </button>
 
           <div
             className={`${
               toggle ? "flex" : "hidden"
-            } p-6 bg-tertiary border border-white/10 absolute top-16 right-0 mx-4 my-2 min-w-[200px] z-10 rounded-xl shadow-card`}
+            } p-6 bg-tertiary border border-ink/10 absolute top-16 right-0 mx-4 my-2 min-w-[200px] z-10 rounded-xl shadow-card`}
           >
             <ul className="list-none flex justify-end items-start flex-1 flex-col gap-4">
               {navLinks.map((nav) => (

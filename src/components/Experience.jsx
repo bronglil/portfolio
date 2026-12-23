@@ -12,12 +12,12 @@ import { ArrowIcon } from "./icons";
 const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
 
 const Flag = ({ location }) => (
-  <img src={flagUrl(location.countryId)} alt="" className="inline-block w-[21px] h-[14px] rounded-[2px] ring-1 ring-white/20" />
+  <img src={flagUrl(location.countryId)} alt="" className="inline-block w-[21px] h-[14px] rounded-[2px] ring-1 ring-ink/20" />
 );
 
 const CompanyBadge = ({ experience, size = "w-12 h-12" }) => (
   <div
-    className={`${size} shrink-0 rounded-full flex items-center justify-center ring-2 ring-white/10`}
+    className={`${size} shrink-0 rounded-full flex items-center justify-center ring-2 ring-ink/10`}
     style={{ background: experience.iconBg }}
   >
     {experience.icon ? (
@@ -50,7 +50,7 @@ const ExperienceCard = ({ experience, index, active, setRef }) => (
         </p>
         <p className="text-[13px] text-secondary">{experience.date}</p>
       </div>
-      <h3 className="mt-2 text-white text-[20px] sm:text-[22px] font-bold leading-snug break-words hyphens-auto">
+      <h3 className="mt-2 text-ink text-[20px] sm:text-[22px] font-bold leading-snug break-words hyphens-auto">
         {experience.title}
       </h3>
       <p className="text-secondary text-[15px] font-semibold">
@@ -58,7 +58,7 @@ const ExperienceCard = ({ experience, index, active, setRef }) => (
           href={experience.url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 text-white underline decoration-[#915EFF]/60 underline-offset-4 hover:decoration-[#915EFF] transition-colors"
+          className="inline-flex items-center gap-1 text-ink underline decoration-[#915EFF]/60 underline-offset-4 hover:decoration-[#915EFF] transition-colors"
         >
           {experience.company_name}
           <ArrowIcon width={14} height={14} aria-hidden="true" />
@@ -70,7 +70,7 @@ const ExperienceCard = ({ experience, index, active, setRef }) => (
         {experience.points.map(([lead, text]) => (
           <li key={lead} className="text-white-100/90 text-[14px] leading-[22px] pl-4 relative">
             <span className="absolute left-0 top-[9px] w-1.5 h-1.5 rounded-full bg-[#915EFF]" />
-            <span className="font-semibold text-white">{lead}</span> – {text}
+            <span className="font-semibold text-ink">{lead}</span> – {text}
           </li>
         ))}
       </ul>
@@ -122,7 +122,7 @@ const Experience = () => {
               )}
             </WhenVisible>
             <div className="pointer-events-none absolute bottom-4 inset-x-0 hidden lg:flex justify-center">
-              <div className="flex items-center gap-2 rounded-full bg-tertiary/90 border border-white/10 px-4 py-1.5 text-[13px] text-white">
+              <div className="flex items-center gap-2 rounded-full bg-tertiary/90 border border-ink/10 px-4 py-1.5 text-[13px] text-ink">
                 <Flag location={active.location} />
                 <span className="font-semibold">{active.location.country}</span>
                 <span className="text-secondary">· {active.company_name.split(" (")[0]}</span>

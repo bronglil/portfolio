@@ -251,7 +251,7 @@ const Tech = () => {
             variants={fadeIn("up", "spring", (i % 2) * 0.12, 0.6)}
             className={`${styles.card} p-5 sm:p-6 ${i === 0 || i === 3 ? "md:col-span-2" : ""}`}
           >
-            <h3 className="text-white font-bold text-[17px]">{content.skillGroup(g.group)}</h3>
+            <h3 className="text-ink font-bold text-[17px]">{content.skillGroup(g.group)}</h3>
 
             {/* Placeholders: the 3D layer draws a ball on each (logo or tag) */}
             <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
@@ -276,9 +276,9 @@ const Tech = () => {
       {flat ? (
         <svg width="0" height="0" className="absolute" aria-hidden="true">
           <radialGradient id="ball" cx="38%" cy="32%" r="75%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="65%" stopColor="#ece8df" />
-            <stop offset="100%" stopColor="#b9b4aa" />
+            <stop offset="0%" stopColor="rgb(var(--ball-1))" />
+            <stop offset="65%" stopColor="rgb(var(--ball-2))" />
+            <stop offset="100%" stopColor="rgb(var(--ball-3))" />
           </radialGradient>
         </svg>
       ) : (

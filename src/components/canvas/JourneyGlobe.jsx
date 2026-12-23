@@ -7,13 +7,16 @@ import world from "world-atlas/countries-110m.json";
 
 import { FLAGS, flagUrl } from "../../utils/flags";
 import { isSmallDevice } from "../../utils/device";
+import { useTheme } from "../../theme";
 
 const countries = feature(world, world.objects.countries).features;
 
 const TEX_W = 2048;
 const TEX_H = 1024;
-const ACCENT = "#915EFF";
-const TEAL = "#2dd4bf";
+const COLOURS = {
+  dark: { sea: "#17181b", land: "#33363c", visited: "#5d4b99", grid: "rgba(255, 255, 255, 0.06)", border: "rgba(190, 194, 204, 0.35)", route: "#2dd4bf", pulse: "#ffffff", halo: "#915EFF", light: 1 },
+  light: { sea: "#d3d9de", land: "#98a1ad", visited: "#7c62d0", grid: "rgba(30, 32, 40, 0.07)", border: "rgba(255, 255, 255, 0.8)", route: "#0f766e", pulse: "#6838d6", halo: "#8a90a0", light: 0.62 },
+};
 
 // Same lat/lon → 3D mapping as THREE.SphereGeometry's UVs, so markers sit
 // exactly on the painted map.
@@ -70,12 +73,12 @@ const paintFlag = (ctx, f) => {
 };
 
 // `flagged` countries show their flag; other `visited` ones are just lighter.
-const paintMap = (ctx, visited, flagged) => {
-  ctx.fillStyle = "#0b0a24";
+const paintMap = (ctx, visited, flagged, colours) => {
+  ctx.fillStyle = colours.sea;
   ctx.fillRect(0, 0, TEX_W, TEX_H);
 
   // faint graticule
-  ctx.strokeStyle = "rgba(145, 94, 255, 0.10)";
+  ctx.strokeStyle = colours.grid;
   ctx.lineWidth = 1;
   for (let lon = -180; lon <= 180; lon += 30) {
     const x = ((lon + 180) / 360) * TEX_W;
@@ -92,11 +95,11 @@ const paintMap = (ctx, visited, flagged) => {
     const flag = flagged.has(f.id) && FLAGS[f.id];
     if (flag) paintFlag(ctx, f);
     else {
-      ctx.fillStyle = visited.has(f.id) ? "#4c3a8a" : "#1f1b45";
+      ctx.fillStyle = visited.has(f.id) ? colours.visited : colours.land;
       ctx.fill("evenodd");
     }
     paintCountry(ctx, f);
-    ctx.strokeStyle = flag ? "#ffffff" : "rgba(170, 166, 195, 0.35)";
+    ctx.strokeStyle = flag ? "#ffffff" : colours.border;
     ctx.lineWidth = flag ? 2 : 1;
     ctx.stroke();
   });
@@ -118,11 +121,11 @@ const usePlacement = (lat, lon, r) => {
   return { position: pos, quaternion: quat };
 };
 
-const Marker = ({ lat, lon }) => (
+const Marker = ({ lat, lon, color }) => (
   <group {...usePlacement(lat, lon, 1.005)}>
     <mesh>
       <circleGeometry args={[0.018, 24]} />
-      <meshBasicMaterial color={TEAL} side={THREE.DoubleSide} />
+      <meshBasicMaterial color={color} side={THREE.DoubleSide} />
     </mesh>
   </group>
 );
@@ -131,7 +134,7 @@ const Marker = ({ lat, lon }) => (
 // flags on the far side of the globe are hidden.
 // `behindText`: on phones the experience globe is a background, so its flags are
 // left to the painted countries there.
-const FlagPin = ({ lat, lon, countryId, label, active, behindText }) => {
+const FlagPin = ({ lat, lon, countryId, label, active, behindText, pulse }) => {
   const group = useRef();
   const ring = useRef();
   const html = useRef();
@@ -161,7 +164,7 @@ const FlagPin = ({ lat, lon, countryId, label, active, behindText }) => {
       {active && (
         <mesh ref={ring}>
           <ringGeometry args={[0.034, 0.038, 48]} />
-          <meshBasicMaterial color="#ffffff" transparent side={THREE.DoubleSide} />
+          <meshBasicMaterial color={pulse} transparent side={THREE.DoubleSide} />
         </mesh>
       )}
       {/* The foot of the pole sits exactly on the location. */}
@@ -191,7 +194,7 @@ const FlagPin = ({ lat, lon, countryId, label, active, behindText }) => {
 
 // Three modes: `spin` turns slowly on its own (hero background), `home` stays
 // on one place (contact), otherwise it follows the active stop (experience).
-const Globe = ({ stops, activeIndex, spin, home }) => {
+const Globe = ({ stops, activeIndex, spin, home, colours }) => {
   const group = useRef();
   const active = home || (spin ? null : stops[activeIndex]);
   // The stop before this one in time (stops are listed newest first).
@@ -213,9 +216,9 @@ const Globe = ({ stops, activeIndex, spin, home }) => {
   useEffect(() => {
     const visited = new Set(stops.map((s) => s.countryId));
     const flagged = spin ? new Set() : home ? new Set([home.countryId]) : visited;
-    paintMap(canvas.getContext("2d"), visited, flagged);
+    paintMap(canvas.getContext("2d"), visited, flagged, colours);
     texture.needsUpdate = true;
-  }, [spin, home, stops, canvas, texture]);
+  }, [spin, home, stops, canvas, texture, colours]);
 
   useEffect(() => () => texture.dispose(), [texture]);
 
@@ -256,7 +259,7 @@ const Globe = ({ stops, activeIndex, spin, home }) => {
         <meshStandardMaterial map={texture} roughness={0.85} metalness={0.05} />
       </mesh>
       {spin || home
-        ? stops.map((s) => <Marker key={s.countryId} lat={s.lat} lon={s.lon} />)
+        ? stops.map((s) => <Marker key={s.countryId} lat={s.lat} lon={s.lon} color={colours.route} />)
         : stops.map((s, i) => (
             <FlagPin
               key={s.countryId}
@@ -266,10 +269,11 @@ const Globe = ({ stops, activeIndex, spin, home }) => {
               label={s.city}
               active={i === activeIndex}
               behindText
+              pulse={colours.pulse}
             />
           ))}
       {home && (
-        <FlagPin lat={home.lat} lon={home.lon} countryId={home.countryId} label={`${home.here} · ${home.label}`} active />
+        <FlagPin lat={home.lat} lon={home.lon} countryId={home.countryId} label={`${home.here} · ${home.label}`} active pulse={colours.pulse} />
       )}
       {arc && (
         <QuadraticBezierLine
@@ -277,7 +281,7 @@ const Globe = ({ stops, activeIndex, spin, home }) => {
           start={arc.a}
           end={arc.b}
           mid={arc.mid}
-          color={TEAL}
+          color={colours.route}
           lineWidth={2.5}
           dashed
           dashScale={40}
@@ -288,22 +292,25 @@ const Globe = ({ stops, activeIndex, spin, home }) => {
   );
 };
 
-const Atmosphere = () => (
+const Atmosphere = ({ color }) => (
   <mesh scale={1.12}>
     <sphereGeometry args={[1, 64, 64]} />
-    <meshBasicMaterial color={ACCENT} transparent opacity={0.08} side={THREE.BackSide} />
+    <meshBasicMaterial color={color} transparent opacity={0.08} side={THREE.BackSide} />
   </mesh>
 );
 
-const JourneyGlobe = ({ stops, activeIndex = 0, spin = false, home = null, visible = true }) => (
+const JourneyGlobe = ({ stops, activeIndex = 0, spin = false, home = null, visible = true }) => {
+  const colours = COLOURS[useTheme().theme];
+  return (
   <Canvas frameloop={visible ? "always" : "never"} camera={{ position: [0, 0, 3.1], fov: 45 }} dpr={isSmallDevice ? [1, 1.5] : [1, 2]} gl={{ antialias: true, alpha: true }}>
-    <ambientLight intensity={1.1} />
-    <directionalLight position={[2, 2, 3]} intensity={1.4} />
+    <ambientLight intensity={1.1 * colours.light} />
+    <directionalLight position={[2, 2, 3]} intensity={1.4 * colours.light} />
     <Suspense fallback={null}>
-      <Globe stops={stops} activeIndex={activeIndex} spin={spin} home={home} />
-      <Atmosphere />
+      <Globe stops={stops} activeIndex={activeIndex} spin={spin} home={home} colours={colours} />
+      <Atmosphere color={colours.halo} />
     </Suspense>
   </Canvas>
-);
+  );
+};
 
 export default JourneyGlobe;

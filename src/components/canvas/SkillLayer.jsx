@@ -3,6 +3,12 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Decal } from "@react-three/drei";
 import * as THREE from "three";
 
+import { useTheme } from "../../theme";
+
+// Light enough in both modes for dark brand logos; deeper on the light page so
+// the balls stand out from their cards.
+const BALL = { dark: "#eceef3", light: "#d3d9e2" };
+
 // One screen-sized WebGL layer draws every skill logo. Each logo has an HTML
 // placeholder inside its skill card (data-skill-anchor); every frame the ball
 // is moved onto its placeholder, so the logos sit inside the right cards and
@@ -41,7 +47,7 @@ const logoTexture = (icon) => {
   return t;
 };
 
-const Ball = ({ icon, anchor, hoveredRef, phase }) => {
+const Ball = ({ icon, anchor, hoveredRef, phase, color }) => {
   const group = useRef();
   const mesh = useRef();
   const { size } = useThree();
@@ -75,7 +81,7 @@ const Ball = ({ icon, anchor, hoveredRef, phase }) => {
     <group ref={group}>
       <mesh ref={mesh} scale={0.001}>
         <icosahedronGeometry args={[1, 1]} />
-        <meshStandardMaterial color="#fff8eb" polygonOffset polygonOffsetFactor={-5} flatShading />
+        <meshStandardMaterial color={color} polygonOffset polygonOffsetFactor={-5} flatShading />
         <Decal position={[0, 0, 1]} rotation={[0, 0, 0]} scale={1.05} map={texture} flatShading />
       </mesh>
     </group>
@@ -83,6 +89,7 @@ const Ball = ({ icon, anchor, hoveredRef, phase }) => {
 };
 
 const SkillLayer = ({ container, icons }) => {
+  const color = BALL[useTheme().theme];
   const [anchors, setAnchors] = useState([]);
   const [visible, setVisible] = useState(false);
   const [started, setStarted] = useState(false);
@@ -131,7 +138,7 @@ const SkillLayer = ({ container, icons }) => {
         <Suspense fallback={null}>
           {anchors.map((a, i) => {
             const icon = icons[a.dataset.skillAnchor];
-            return icon ? <Ball key={a.dataset.skillAnchor + i} icon={icon} anchor={a} hoveredRef={hoveredRef} phase={i * 0.9} /> : null;
+            return icon ? <Ball key={a.dataset.skillAnchor + i} icon={icon} anchor={a} hoveredRef={hoveredRef} phase={i * 0.9} color={color} /> : null;
           })}
         </Suspense>
       </Canvas>}

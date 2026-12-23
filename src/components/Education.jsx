@@ -34,7 +34,7 @@ const DegreeCard = ({ e, index }) => {
         className="group rounded-3xl p-[1px] transition-transform duration-500 hover:-translate-y-1"
         style={{ background: `linear-gradient(140deg, ${color}aa, rgba(255,255,255,0.06) 45%, ${color}44)` }}
       >
-        <div className="relative overflow-hidden rounded-3xl bg-[#0d0b24] p-5 sm:p-6">
+        <div className="relative overflow-hidden rounded-3xl bg-surface p-5 sm:p-6">
           <div className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full blur-[70px] opacity-30 transition-opacity duration-500 group-hover:opacity-55" style={{ background: color }} />
           <div className="pointer-events-none absolute -bottom-6 -right-4 opacity-[0.06]" style={{ color }}>
             <FeatureIcon name="grad" size={130} />
@@ -42,14 +42,14 @@ const DegreeCard = ({ e, index }) => {
 
           <div className="relative">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.15em]" style={{ color, background: `${color}1f` }}>
+              <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.15em]" style={{ color: `color-mix(in srgb, ${color} 45%, rgb(var(--ink)))`, background: `${color}1f` }}>
                 {e.level}
               </span>
               <span className="inline-flex items-center gap-1.5 text-[12px] text-secondary">
                 <FeatureIcon name="calendar" size={14} /> {e.date}
               </span>
             </div>
-            <h3 className="mt-3 text-white text-[18px] sm:text-[20px] font-bold leading-snug">
+            <h3 className="mt-3 text-ink text-[18px] sm:text-[20px] font-bold leading-snug">
               {e.degree.replace(/^(M[12]|Bachelor of Science) – /, (m, k) => (k.startsWith("Bachelor") ? "BSc " : ""))}
             </h3>
             <p className="mt-1.5 flex items-start gap-2 text-secondary text-[14px]">
@@ -58,7 +58,7 @@ const DegreeCard = ({ e, index }) => {
               </span>
               <span>
                 {e.school.split(",")[0]}
-                <span className="text-white-100/60"> · {e.flag} {e.place}</span>
+                <span className="text-secondary"> · {e.flag} {e.place}</span>
               </span>
             </p>
             {e.courses && (
@@ -83,13 +83,13 @@ const SideCard = ({ title, icon, color, children, delay }) => (
     className="rounded-3xl p-[1px]"
     style={{ background: `linear-gradient(140deg, ${color}aa, rgba(255,255,255,0.06) 50%, ${color}44)` }}
   >
-    <div className="relative overflow-hidden rounded-3xl bg-[#0d0b24] p-5">
+    <div className="relative overflow-hidden rounded-3xl bg-surface p-5">
       <div className="pointer-events-none absolute -top-16 -right-16 w-40 h-40 rounded-full blur-[60px] opacity-25" style={{ background: color }} />
       <div className="relative flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white" style={{ background: `linear-gradient(135deg, ${color}, ${color}88)` }}>
           <FeatureIcon name={icon} size={20} />
         </div>
-        <h3 className="text-white font-bold text-[17px]">{title}</h3>
+        <h3 className="text-ink font-bold text-[17px]">{title}</h3>
       </div>
       <div className="relative mt-4">{children}</div>
     </div>
@@ -121,17 +121,17 @@ const Education = () => {
           className="rounded-3xl p-[1px]"
           style={{ background: "linear-gradient(140deg, #f59e0bcc, rgba(255,255,255,0.06) 50%, #fbbf2466)" }}
         >
-          <div className="relative overflow-hidden rounded-3xl bg-[#0d0b24]">
+          <div className="relative overflow-hidden rounded-3xl bg-surface">
             <div className="relative">
               <img src={award.image} alt={t.education.awardAlt} loading="lazy" className="w-full aspect-[16/10] object-cover" />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0d0b24] to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-surface to-transparent" />
             </div>
             <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-amber-400 text-[#1a1203] text-[12px] font-bold px-3 py-1 shadow-lg shadow-amber-500/40">
               <FeatureIcon name="trophy" size={14} /> {t.education.first}
             </div>
             <div className="relative px-5 pb-5 pt-2">
               <p className="text-[12px] uppercase tracking-[0.2em] text-amber-300 font-semibold">{t.education.award} · {award.date}</p>
-              <h3 className="mt-1 text-white font-bold text-[20px]">{award.title}</h3>
+              <h3 className="mt-1 text-ink font-bold text-[20px]">{award.title}</h3>
               <p className="text-secondary text-[14px]">{award.place}</p>
               <p className="mt-2 text-white-100 text-[14px]">{award.text}</p>
             </div>
@@ -143,13 +143,13 @@ const Education = () => {
             {languages.map((l) => (
               <div key={l.id}>
                 <div className="flex items-center justify-between text-[14px]">
-                  <span className="text-white font-semibold">
+                  <span className="text-ink font-semibold">
                     <span className="mr-1.5">{l.flag}</span>
                     {l.name}
                   </span>
                   <span className="text-secondary text-[12px]">{l.level}</span>
                 </div>
-                <div className="mt-2 h-2 rounded-full bg-white/10 overflow-hidden">
+                <div className="mt-2 h-2 rounded-full bg-ink/10 overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${l.percent}%` }}
@@ -166,7 +166,7 @@ const Education = () => {
         <SideCard title={t.education.interests} icon="mountain" color="#22c55e" delay={0.3}>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(112px,1fr))] gap-3">
             {hobbies.map((h) => (
-              <div key={h.icon} className="rounded-2xl border border-white/10 bg-white/[0.04] px-2 py-3 text-center transition-colors hover:border-emerald-400/50">
+              <div key={h.icon} className="rounded-2xl border border-ink/10 bg-ink/[0.04] px-2 py-3 text-center transition-colors hover:border-emerald-400/50">
                 <div className="mx-auto w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
                   <FeatureIcon name={h.icon} size={20} />
                 </div>
