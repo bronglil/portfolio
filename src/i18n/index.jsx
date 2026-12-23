@@ -67,17 +67,12 @@ const chosenLanguage = () => {
 export const detectLanguage = async () => {
   const chosen = chosenLanguage();
   if (chosen) return chosen;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 1500);
-  try {
-    const res = await fetch("/api/language", { signal: controller.signal });
-    const { lang } = await res.json();
-    return isSupported(lang) ? lang : "en";
-  } catch {
-    return "en";
-  } finally {
-    clearTimeout(timer);
-  }
+  // index.html starts the request early, so it is usually answered by now.
+  const lang = await Promise.race([
+    window.__defaultLang,
+    new Promise((resolve) => setTimeout(resolve, 800)),
+  ]);
+  return isSupported(lang) ? lang : "en";
 };
 
 const LanguageContext = createContext(null);

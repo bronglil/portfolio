@@ -6,6 +6,7 @@ import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 
 import { FLAGS, flagUrl } from "../../utils/flags";
+import { isSmallDevice } from "../../utils/device";
 
 const countries = feature(world, world.objects.countries).features;
 
@@ -294,8 +295,8 @@ const Atmosphere = () => (
   </mesh>
 );
 
-const JourneyGlobe = ({ stops, activeIndex = 0, spin = false, home = null }) => (
-  <Canvas camera={{ position: [0, 0, 3.1], fov: 45 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+const JourneyGlobe = ({ stops, activeIndex = 0, spin = false, home = null, visible = true }) => (
+  <Canvas frameloop={visible ? "always" : "never"} camera={{ position: [0, 0, 3.1], fov: 45 }} dpr={isSmallDevice ? [1, 1.5] : [1, 2]} gl={{ antialias: true, alpha: true }}>
     <ambientLight intensity={1.1} />
     <directionalLight position={[2, 2, 3]} intensity={1.4} />
     <Suspense fallback={null}>

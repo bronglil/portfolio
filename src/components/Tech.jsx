@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useRef } from "react";
+import { lazy, Suspense, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   siPython,
@@ -48,6 +48,8 @@ import { SectionWrapper } from "../hoc";
 import { skills } from "../constants";
 import { useLanguage } from "../i18n";
 import { fadeIn, textVariant } from "../utils/motion";
+import { isSmallDevice } from "../utils/device";
+import { SceneBoundary } from "./canvas/WhenVisible";
 
 const SkillLayer = lazy(() => import("./canvas/SkillLayer"));
 
@@ -201,7 +203,31 @@ const buildIcons = (content) => {
   return icons;
 };
 
+// The same ball without 3D: used on phones and tablets, where one 3D ball per
+// skill is too heavy, and anywhere 3D isn't available.
+const FlatBall = ({ icon }) => (
+  <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
+    <circle cx="32" cy="32" r="26" fill="url(#ball)" />
+    {icon.path ? (
+      <path d={icon.path} fill={`#${icon.hex}`} transform="translate(19 19) scale(1.0833)" />
+    ) : (
+      <text
+        x="32"
+        y="33"
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontWeight="800"
+        fontSize={Math.min(16, 56 / icon.tag.length)}
+        fill={`#${icon.hex}`}
+      >
+        {icon.tag}
+      </text>
+    )}
+  </svg>
+);
+
 const Tech = () => {
+  const [flat, setFlat] = useState(isSmallDevice);
   const { t, content } = useLanguage();
   const icons = useMemo(() => buildIcons(content), [content]);
   const grid = useRef(null);
@@ -228,7 +254,9 @@ const Tech = () => {
                 ...g.items.map((name) => ({ key: itemKey(name), name: content.skillItem(name) })),
               ].map(({ key, name }) => (
                 <li key={key} className="w-[68px] sm:w-[76px] flex flex-col items-center">
-                  <div data-skill-anchor={key} className="w-14 h-14 sm:w-16 sm:h-16 rounded-full" title={name} />
+                  <div data-skill-anchor={key} className="w-14 h-14 sm:w-16 sm:h-16 rounded-full" title={name}>
+                    {flat && <FlatBall icon={icons[key]} />}
+                  </div>
                   <span className="mt-1.5 text-[11px] sm:text-[12px] text-secondary text-center leading-tight">
                     {name}
                   </span>
@@ -239,9 +267,21 @@ const Tech = () => {
         ))}
       </div>
 
-      <Suspense fallback={null}>
-        <SkillLayer container={grid} icons={icons} />
-      </Suspense>
+      {flat ? (
+        <svg width="0" height="0" className="absolute" aria-hidden="true">
+          <radialGradient id="ball" cx="38%" cy="32%" r="75%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="65%" stopColor="#ece8df" />
+            <stop offset="100%" stopColor="#b9b4aa" />
+          </radialGradient>
+        </svg>
+      ) : (
+        <SceneBoundary onFail={() => setFlat(true)}>
+          <Suspense fallback={null}>
+            <SkillLayer container={grid} icons={icons} />
+          </Suspense>
+        </SceneBoundary>
+      )}
     </>
   );
 };

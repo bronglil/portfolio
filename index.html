@@ -6,6 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050816" />
     <title>Sajid · Software &amp; AI Engineer</title>
+    <script>
+      // Ask for the visitor's default language straight away, while the app is
+      // still downloading (used by src/i18n; skipped if they already chose one).
+      (function () {
+        try {
+          if (/[?&]lang=(en|fr)\b/.test(location.search) || localStorage.getItem("lang")) return;
+        } catch (e) {}
+        window.__defaultLang = fetch("/api/language").then(function (r) { return r.json(); }).then(
+          function (d) { return d.lang; },
+          function () { return null; }
+        );
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" />
+    <link rel="preload" as="image" type="image/webp" href="/src/assets/sajid.webp" fetchpriority="high" />
     <meta
       name="description"
       content="Sajid, Software & AI Engineer in Dinan, Brittany, France. Computer vision, GIS development and full-stack web. MSc AI & IoT, École des Mines and Université Jean Monnet."

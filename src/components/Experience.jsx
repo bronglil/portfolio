@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
+import WhenVisible from "./canvas/WhenVisible";
 import { useLanguage } from "../i18n";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
@@ -49,7 +50,7 @@ const ExperienceCard = ({ experience, index, active, setRef }) => (
         </p>
         <p className="text-[13px] text-secondary">{experience.date}</p>
       </div>
-      <h3 className="mt-2 text-white text-[20px] sm:text-[22px] font-bold leading-snug">
+      <h3 className="mt-2 text-white text-[20px] sm:text-[22px] font-bold leading-snug break-words hyphens-auto">
         {experience.title}
       </h3>
       <p className="text-secondary text-[15px] font-semibold">
@@ -112,9 +113,13 @@ const Experience = () => {
         <div className="lg:w-[44%] sticky top-28 lg:top-24 z-0 self-start w-full h-[60vh] -mb-[60vh] lg:mb-0 lg:h-[480px] pointer-events-none lg:pointer-events-auto opacity-40 lg:opacity-100">
           <div className="relative w-full h-full">
             <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[#915EFF]/20 blur-[60px]" />
-            <Suspense fallback={null}>
-              <JourneyGlobe stops={stops} activeIndex={activeIndex} />
-            </Suspense>
+            <WhenVisible>
+              {(visible) => (
+                <Suspense fallback={null}>
+                  <JourneyGlobe stops={stops} activeIndex={activeIndex} visible={visible} />
+                </Suspense>
+              )}
+            </WhenVisible>
             <div className="pointer-events-none absolute bottom-4 inset-x-0 hidden lg:flex justify-center">
               <div className="flex items-center gap-2 rounded-full bg-tertiary/90 border border-white/10 px-4 py-1.5 text-[13px] text-white">
                 <Flag location={active.location} />
