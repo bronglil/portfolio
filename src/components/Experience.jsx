@@ -1,12 +1,18 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { experiences } from "../constants";
+import { useLanguage } from "../i18n";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
+import { flagUrl } from "../utils/flags";
+import { ArrowIcon } from "./icons";
 
 const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
+
+const Flag = ({ location }) => (
+  <img src={flagUrl(location.countryId)} alt="" className="inline-block w-[21px] h-[14px] rounded-[2px] ring-1 ring-white/20" />
+);
 
 const CompanyBadge = ({ experience, size = "w-12 h-12" }) => (
   <div
@@ -32,13 +38,13 @@ const ExperienceCard = ({ experience, index, active, setRef }) => (
       <CompanyBadge experience={experience} />
     </div>
     <div
-      className={`${styles.card} bg-tertiary/85 backdrop-blur-[2px] p-6 transition-all duration-500 ${
+      className={`${styles.card} bg-tertiary/90 lg:bg-tertiary/85 backdrop-blur-[2px] p-6 transition-all duration-500 ${
         active ? "border-[#915EFF]/60 shadow-[0_0_40px_-10px_rgba(145,94,255,0.55)]" : "opacity-80"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[13px] text-teal-300 font-medium">
-          <span className="mr-1">{experience.location.flag}</span>
+        <p className="inline-flex items-center gap-2 text-[13px] text-teal-300 font-medium">
+          <Flag location={experience.location} />
           {experience.location.city}, {experience.location.country}
         </p>
         <p className="text-[13px] text-secondary">{experience.date}</p>
@@ -47,7 +53,16 @@ const ExperienceCard = ({ experience, index, active, setRef }) => (
         {experience.title}
       </h3>
       <p className="text-secondary text-[15px] font-semibold">
-        {experience.company_name} · <span className="font-normal">{experience.place}</span>
+        <a
+          href={experience.url}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 text-white underline decoration-[#915EFF]/60 underline-offset-4 hover:decoration-[#915EFF] transition-colors"
+        >
+          {experience.company_name}
+          <ArrowIcon width={14} height={14} aria-hidden="true" />
+        </a>{" "}
+        · <span className="font-normal">{experience.place}</span>
       </p>
       <ul className="mt-4 space-y-2">
         {experience.points.map(([lead, text]) => (
@@ -62,9 +77,11 @@ const ExperienceCard = ({ experience, index, active, setRef }) => (
 );
 
 const Experience = () => {
+  const { t, content: { experiences } } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const cards = useRef([]);
-  const stops = experiences.map((e) => e.location);
+  // Kept stable so the globe is only repainted when the language changes.
+  const stops = useMemo(() => experiences.map((e) => e.location), [experiences]);
   const active = experiences[activeIndex];
 
   // The card crossing the middle of the screen decides where the globe turns.
@@ -85,14 +102,14 @@ const Experience = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Pakistan → United States → France</p>
-        <h2 className={styles.sectionHeadText}>Work Experience.</h2>
+        <p className={styles.sectionSubText}>{t.work.sub}</p>
+        <h2 className={styles.sectionHeadText}>{t.work.head}</h2>
       </motion.div>
 
       <div className="mt-12 flex flex-col lg:flex-row-reverse gap-8 lg:gap-12 overflow-clip">
         {/* Globe: pinned while the timeline scrolls past it. On phones it sits
             behind the cards as a background (negative margin = no layout space). */}
-        <div className="lg:w-[44%] sticky top-28 lg:top-24 z-0 self-start w-full h-[60vh] -mb-[60vh] lg:mb-0 lg:h-[480px] pointer-events-none lg:pointer-events-auto opacity-45 lg:opacity-100">
+        <div className="lg:w-[44%] sticky top-28 lg:top-24 z-0 self-start w-full h-[60vh] -mb-[60vh] lg:mb-0 lg:h-[480px] pointer-events-none lg:pointer-events-auto opacity-40 lg:opacity-100">
           <div className="relative w-full h-full">
             <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[#915EFF]/20 blur-[60px]" />
             <Suspense fallback={null}>
@@ -100,7 +117,7 @@ const Experience = () => {
             </Suspense>
             <div className="pointer-events-none absolute bottom-4 inset-x-0 hidden lg:flex justify-center">
               <div className="flex items-center gap-2 rounded-full bg-tertiary/90 border border-white/10 px-4 py-1.5 text-[13px] text-white">
-                <span>{active.location.flag}</span>
+                <Flag location={active.location} />
                 <span className="font-semibold">{active.location.country}</span>
                 <span className="text-secondary">· {active.company_name.split(" (")[0]}</span>
               </div>

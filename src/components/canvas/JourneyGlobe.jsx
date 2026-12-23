@@ -5,13 +5,14 @@ import * as THREE from "three";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 
+import { FLAGS, flagUrl } from "../../utils/flags";
+
 const countries = feature(world, world.objects.countries).features;
 
 const TEX_W = 2048;
 const TEX_H = 1024;
 const ACCENT = "#915EFF";
 const TEAL = "#2dd4bf";
-const HOME = "#10b981";
 
 // Same lat/lon → 3D mapping as THREE.SphereGeometry's UVs, so markers sit
 // exactly on the painted map.
@@ -53,7 +54,22 @@ const paintCountry = (ctx, f) => {
   );
 };
 
-const paintMap = (ctx, visited, activeId, homeId) => {
+// Paint a country as its flag, clipped to its borders.
+const paintFlag = (ctx, f) => {
+  const { draw, box: [west, east, north, south], rest } = FLAGS[f.id];
+  const x = ((west + 180) / 360) * TEX_W;
+  const y = ((90 - north) / 180) * TEX_H;
+  ctx.save();
+  ctx.clip("evenodd");
+  ctx.fillStyle = rest;
+  ctx.fillRect(0, 0, TEX_W, TEX_H);
+  ctx.translate(x, y);
+  draw(ctx, ((east - west) / 360) * TEX_W, ((north - south) / 180) * TEX_H);
+  ctx.restore();
+};
+
+// `flagged` countries show their flag; other `visited` ones are just lighter.
+const paintMap = (ctx, visited, flagged) => {
   ctx.fillStyle = "#0b0a24";
   ctx.fillRect(0, 0, TEX_W, TEX_H);
 
@@ -72,12 +88,15 @@ const paintMap = (ctx, visited, activeId, homeId) => {
   countries.forEach((f) => {
     if (!f.geometry) return;
     paintCountry(ctx, f);
-    ctx.fillStyle =
-      f.id === homeId ? HOME : f.id === activeId ? ACCENT : visited.has(f.id) ? "#4c3a8a" : "#1f1b45";
-    ctx.fill("evenodd");
-    const strong = f.id === activeId || f.id === homeId;
-    ctx.strokeStyle = f.id === homeId ? "#d1fae5" : f.id === activeId ? "#e9d5ff" : "rgba(170, 166, 195, 0.35)";
-    ctx.lineWidth = strong ? 2.5 : 1;
+    const flag = flagged.has(f.id) && FLAGS[f.id];
+    if (flag) paintFlag(ctx, f);
+    else {
+      ctx.fillStyle = visited.has(f.id) ? "#4c3a8a" : "#1f1b45";
+      ctx.fill("evenodd");
+    }
+    paintCountry(ctx, f);
+    ctx.strokeStyle = flag ? "#ffffff" : "rgba(170, 166, 195, 0.35)";
+    ctx.lineWidth = flag ? 2 : 1;
     ctx.stroke();
   });
 };
@@ -89,68 +108,88 @@ const shortestAngle = (from, to) => {
   return from + d;
 };
 
-const Marker = ({ lat, lon, active }) => {
-  const ring = useRef();
-  const pos = useMemo(() => latLonToVec3(lat, lon, 1.005), [lat, lon]);
+const usePlacement = (lat, lon, r) => {
+  const pos = useMemo(() => latLonToVec3(lat, lon, r), [lat, lon, r]);
   const quat = useMemo(
     () => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), pos.clone().normalize()),
     [pos]
   );
-  useFrame(({ clock }) => {
-    if (!ring.current) return;
-    const t = (clock.getElapsedTime() % 1.6) / 1.6;
-    ring.current.scale.setScalar(1 + t * 2.2);
-    ring.current.material.opacity = active ? 0.9 * (1 - t) : 0;
-  });
-  return (
-    <group position={pos} quaternion={quat}>
-      <mesh>
-        <circleGeometry args={[active ? 0.028 : 0.018, 24]} />
-        <meshBasicMaterial color={active ? "#ffffff" : TEAL} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh ref={ring}>
-        <ringGeometry args={[0.03, 0.038, 32]} />
-        <meshBasicMaterial color={TEAL} transparent side={THREE.DoubleSide} />
-      </mesh>
-    </group>
-  );
+  return { position: pos, quaternion: quat };
 };
 
-// spin: turn slowly on its own (hero / contact background) instead of
-// following the active stop.
-// "I'm here" pin: green, pulsing, with a label that stays readable.
-const HomePin = ({ home }) => {
+const Marker = ({ lat, lon }) => (
+  <group {...usePlacement(lat, lon, 1.005)}>
+    <mesh>
+      <circleGeometry args={[0.018, 24]} />
+      <meshBasicMaterial color={TEAL} side={THREE.DoubleSide} />
+    </mesh>
+  </group>
+);
+
+// A flag planted on a place. The active one is bigger, pulses and has a label;
+// flags on the far side of the globe are hidden.
+// `behindText`: on phones the experience globe is a background, so its flags are
+// left to the painted countries there.
+const FlagPin = ({ lat, lon, countryId, label, active, behindText }) => {
+  const group = useRef();
   const ring = useRef();
-  const pos = useMemo(() => latLonToVec3(home.lat, home.lon, 1.006), [home]);
-  const quat = useMemo(
-    () => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), pos.clone().normalize()),
-    [pos]
-  );
-  useFrame(({ clock }) => {
-    if (!ring.current) return;
-    const t = (clock.getElapsedTime() % 1.4) / 1.4;
-    ring.current.scale.setScalar(1 + t * 3);
-    ring.current.material.opacity = 0.95 * (1 - t);
+  const html = useRef();
+  const placement = usePlacement(lat, lon, 1.006);
+  const world = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(({ clock, camera }) => {
+    if (group.current && html.current) {
+      // The globe sits at the origin with radius 1: a point is in view when it
+      // is on the camera's side of the horizon.
+      group.current.getWorldPosition(world);
+      html.current.style.opacity = world.dot(camera.position) > 1.12 ? 1 : 0;
+    }
+    if (ring.current) {
+      const t = (clock.getElapsedTime() % 1.4) / 1.4;
+      ring.current.scale.setScalar(1 + t * 1.8);
+      ring.current.material.opacity = 0.95 * (1 - t);
+    }
   });
+
   return (
-    <group position={pos} quaternion={quat}>
+    <group ref={group} {...placement}>
       <mesh>
-        <circleGeometry args={[0.032, 32]} />
-        <meshBasicMaterial color={HOME} side={THREE.DoubleSide} />
+        <circleGeometry args={[0.011, 32]} />
+        <meshBasicMaterial color="#EF4135" side={THREE.DoubleSide} />
       </mesh>
-      <mesh ref={ring}>
-        <ringGeometry args={[0.034, 0.044, 40]} />
-        <meshBasicMaterial color={HOME} transparent side={THREE.DoubleSide} />
-      </mesh>
-      <Html position={[0, 0.07, 0.02]} center zIndexRange={[20, 0]}>
-        <div className="whitespace-nowrap rounded-full bg-emerald-500 text-white text-[12px] sm:text-[13px] font-semibold px-3 py-1 shadow-lg shadow-emerald-500/40">
-          I'm here · {home.label}
+      {active && (
+        <mesh ref={ring}>
+          <ringGeometry args={[0.034, 0.038, 48]} />
+          <meshBasicMaterial color="#ffffff" transparent side={THREE.DoubleSide} />
+        </mesh>
+      )}
+      {/* The foot of the pole sits exactly on the location. */}
+      <Html zIndexRange={active ? [20, 11] : [10, 0]} style={{ pointerEvents: "none" }}>
+        <div ref={html} className={`relative w-0 h-0 select-none transition-opacity duration-300 ${behindText ? "hidden lg:block" : ""}`} style={{ opacity: 0 }}>
+          <div
+            className="absolute left-0 bottom-0 origin-bottom-left transition-transform duration-500"
+            style={{ transform: `scale(${active ? 1 : 0.55})` }}
+          >
+            <div className="absolute bottom-0 -left-[1.5px] w-[3px] h-[84px] rounded-full bg-gradient-to-b from-white to-slate-400" />
+            <div
+              className="flag-cloth absolute bottom-[38px] left-[1.5px] w-[66px] h-[44px]"
+              style={{ "--flag": `url(${flagUrl(countryId)})` }}
+              aria-hidden="true"
+            />
+          </div>
+          {active && label && (
+            <div className="absolute bottom-[92px] left-0 -translate-x-1/2 whitespace-nowrap rounded-full bg-white text-[#0b0a24] text-[12px] sm:text-[13px] font-semibold px-3 py-1 shadow-lg shadow-black/40">
+              {label}
+            </div>
+          )}
         </div>
       </Html>
     </group>
   );
 };
 
+// Three modes: `spin` turns slowly on its own (hero background), `home` stays
+// on one place (contact), otherwise it follows the active stop (experience).
 const Globe = ({ stops, activeIndex, spin, home }) => {
   const group = useRef();
   const active = home || (spin ? null : stops[activeIndex]);
@@ -171,10 +210,11 @@ const Globe = ({ stops, activeIndex, spin, home }) => {
   }, [canvas]);
 
   useEffect(() => {
-    const visited = new Set((spin ? stops : stops.slice(activeIndex)).map((s) => s.countryId));
-    paintMap(canvas.getContext("2d"), visited, home ? null : active ? active.countryId : null, home ? home.countryId : null);
+    const visited = new Set(stops.map((s) => s.countryId));
+    const flagged = spin ? new Set() : home ? new Set([home.countryId]) : visited;
+    paintMap(canvas.getContext("2d"), visited, flagged);
     texture.needsUpdate = true;
-  }, [activeIndex, active, spin, home, stops, canvas, texture]);
+  }, [spin, home, stops, canvas, texture]);
 
   useEffect(() => () => texture.dispose(), [texture]);
 
@@ -214,10 +254,22 @@ const Globe = ({ stops, activeIndex, spin, home }) => {
         <sphereGeometry args={[1, 96, 96]} />
         <meshStandardMaterial map={texture} roughness={0.85} metalness={0.05} />
       </mesh>
-      {stops.map((s, i) => (
-        <Marker key={s.city} lat={s.lat} lon={s.lon} active={!spin && !home && i === activeIndex} />
-      ))}
-      {home && <HomePin home={home} />}
+      {spin || home
+        ? stops.map((s) => <Marker key={s.countryId} lat={s.lat} lon={s.lon} />)
+        : stops.map((s, i) => (
+            <FlagPin
+              key={s.countryId}
+              lat={s.lat}
+              lon={s.lon}
+              countryId={s.countryId}
+              label={s.city}
+              active={i === activeIndex}
+              behindText
+            />
+          ))}
+      {home && (
+        <FlagPin lat={home.lat} lon={home.lon} countryId={home.countryId} label={`${home.here} · ${home.label}`} active />
+      )}
       {arc && (
         <QuadraticBezierLine
           key={`${previous.city}-${active.city}`}

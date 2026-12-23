@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
@@ -6,10 +6,11 @@ import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
 import { profile, experiences } from "../constants";
+import { useLanguage } from "../i18n";
 
 const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
 const STOPS = experiences.map((e) => e.location);
-const HOME = { lat: 48.4545, lon: -2.0473, countryId: "250", label: "Dinan, Brittany" };
+const HOME = { lat: 48.4545, lon: -2.0473, countryId: "250" };
 import { GithubIcon, LinkedinIcon, MailIcon } from "./icons";
 
 const SERVICE = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID;
@@ -21,6 +22,9 @@ const inputClass =
   "bg-tertiary py-3.5 px-5 placeholder:text-secondary/70 text-white rounded-lg outline-none border border-white/5 focus:border-[#915EFF]/70 font-medium transition-colors";
 
 const Contact = () => {
+  const { t } = useLanguage();
+  const c = t.contact;
+  const home = useMemo(() => ({ ...HOME, here: c.here, label: c.place }), [c]);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
@@ -32,7 +36,7 @@ const Contact = () => {
     // Without EmailJS keys (e.g. not set on the host), fall back to the
     // visitor's own mail app rather than failing.
     if (!EMAILJS_READY) {
-      const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+      const subject = encodeURIComponent(`${c.subject} ${form.name}`);
       const body = encodeURIComponent(`${form.message}\n\n${form.name} <${form.email}>`);
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
       return;
@@ -67,8 +71,8 @@ const Contact = () => {
   return (
     <div className="xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden">
       <motion.div variants={slideIn("left", "tween", 0.2, 1)} className={`flex-[0.8] ${styles.card} bg-black-100 p-8`}>
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
+        <p className={styles.sectionSubText}>{c.sub}</p>
+        <h3 className={styles.sectionHeadText}>{c.head}</h3>
 
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={`mailto:${profile.email}`} className={`${styles.chip} inline-flex items-center gap-2 hover:text-white`}>
@@ -84,26 +88,26 @@ const Contact = () => {
 
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-6">
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">Your name</span>
-            <input required type="text" name="name" value={form.name} onChange={handleChange} placeholder="Jane Smith" className={inputClass} />
+            <span className="text-white font-medium mb-2">{c.name}</span>
+            <input required type="text" name="name" value={form.name} onChange={handleChange} placeholder={c.namePlaceholder} className={inputClass} />
           </label>
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">Your email</span>
-            <input required type="email" name="email" value={form.email} onChange={handleChange} placeholder="jane@company.com" className={inputClass} />
+            <span className="text-white font-medium mb-2">{c.email}</span>
+            <input required type="email" name="email" value={form.email} onChange={handleChange} placeholder={c.emailPlaceholder} className={inputClass} />
           </label>
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">Your message</span>
-            <textarea required rows={6} name="message" value={form.message} onChange={handleChange} placeholder="Tell me about the role or project" className={inputClass} />
+            <span className="text-white font-medium mb-2">{c.message}</span>
+            <textarea required rows={6} name="message" value={form.message} onChange={handleChange} placeholder={c.messagePlaceholder} className={inputClass} />
           </label>
 
           <div className="flex flex-wrap items-center gap-4">
             <button type="submit" disabled={status === "sending"} className={`${styles.btnPrimary} disabled:opacity-60`}>
-              {status === "sending" ? "Sending..." : "Send message"}
+              {status === "sending" ? c.sending : c.send}
             </button>
-            {status === "sent" && <p className="text-emerald-300 text-[14px]">Thank you, I'll get back to you soon.</p>}
+            {status === "sent" && <p className="text-emerald-300 text-[14px]">{c.sent}</p>}
             {status === "error" && (
               <p className="text-rose-300 text-[14px]">
-                Something went wrong. Please email me at{" "}
+                {c.error}{" "}
                 <a className="underline" href={`mailto:${profile.email}`}>{profile.email}</a>.
               </p>
             )}
@@ -114,7 +118,7 @@ const Contact = () => {
       <motion.div variants={slideIn("right", "tween", 0.2, 1)} className="relative xl:flex-1 xl:h-auto md:h-[550px] h-[340px]">
         <div className="pointer-events-none absolute inset-[15%] rounded-full bg-[#915EFF]/25 blur-[80px]" />
         <Suspense fallback={null}>
-          <JourneyGlobe stops={STOPS} home={HOME} />
+          <JourneyGlobe stops={STOPS} home={home} />
         </Suspense>
       </motion.div>
     </div>

@@ -14,9 +14,9 @@ export const profile = {
   github: "https://github.com/bronglil",
   linkedin: "https://www.linkedin.com/in/lilbrong/",
   tagline:
-    "I build computer-vision tools, GIS software and full-stack web platforms, with a Master's in AI and IoT from École des Mines.",
+    "I build computer-vision tools, GIS software and full-stack web platforms, with a Master's in AI and IoT from École des Mines and Université Jean Monnet.",
   summary: [
-    "I have completed my Master's in Cyber-Physical Social Systems (AI and IoT) at École des Mines, Saint-Étienne, with strong expertise in software development, machine learning, deep learning, semantic web technologies, knowledge graph modelling and multi-agent systems.",
+    "I have completed my Master's in Cyber-Physical Social Systems (AI and IoT) at École des Mines and Université Jean Monnet, Saint-Étienne, with strong expertise in software development, machine learning, deep learning, semantic web technologies, knowledge graph modelling and multi-agent systems.",
     "Today I build GIS and computer-vision tools for UK traffic management at MHTC. Before that I spent four years shipping React and TypeScript products, including electric car booking platforms used across 20+ US states.",
     "I am looking for real-world and research-oriented projects at the intersection of artificial intelligence, IoT, metadata integration and data-driven system design.",
   ],
@@ -42,7 +42,7 @@ export const services = [
     logos: ["python", "pytorch", "tensorflow", "scikitlearn"],
   },
   {
-    title: "GIS Development",
+    title: "GIS & QGIS Development",
     text: "QGIS plugins with Python and PyQt, PostGIS workflows, D-TRO for UK councils.",
     icon: "map",
     color: "#22c55e",
@@ -68,6 +68,7 @@ export const experiences = [
   {
     title: "Software Engineer (GIS / QGIS Development)",
     company_name: "MHTC",
+    url: "https://www.mhtc.co.uk/",
     place: "Saint-Hélen, France · On-site",
     icon: mhtc,
     iconBg: "#ffffff",
@@ -85,6 +86,7 @@ export const experiences = [
   {
     title: "Software Engineer",
     company_name: "Envoy Technologies (Envoy Mobility)",
+    url: "https://www.envoythere.com/get-app/",
     place: "Remote · California",
     icon: envoy,
     iconBg: "#383E56",
@@ -102,6 +104,7 @@ export const experiences = [
   {
     title: "Front End Developer",
     company_name: "Uconnect Technologies",
+    url: "https://uconnect.pk/",
     place: "Gilgit, Pakistan",
     icon: uConnect,
     iconBg: "#E6DEDD",

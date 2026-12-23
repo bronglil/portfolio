@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from "react";
+import { lazy, Suspense, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   siPython,
@@ -46,6 +46,7 @@ import {
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { skills } from "../constants";
+import { useLanguage } from "../i18n";
 import { fadeIn, textVariant } from "../utils/motion";
 
 const SkillLayer = lazy(() => import("./canvas/SkillLayer"));
@@ -185,19 +186,30 @@ const tagFor = (name) =>
     .join("")
     .slice(0, 4);
 const itemKey = (name) => `item:${name}`;
-skills.forEach((g) =>
-  g.items.forEach((name) => {
-    ICONS[itemKey(name)] = { title: name, tag: tagFor(name), hex: GROUP_COLOURS[g.group] || "915EFF" };
-  })
-);
+// Logos plus a tagged ball per remaining skill, with the tags in the current language.
+const buildIcons = (content) => {
+  const icons = { ...ICONS };
+  skills.forEach((g) =>
+    g.items.forEach((name) => {
+      icons[itemKey(name)] = {
+        title: content.skillItem(name),
+        tag: content.skillTag(name) || tagFor(name),
+        hex: GROUP_COLOURS[g.group] || "915EFF",
+      };
+    })
+  );
+  return icons;
+};
 
 const Tech = () => {
+  const { t, content } = useLanguage();
+  const icons = useMemo(() => buildIcons(content), [content]);
   const grid = useRef(null);
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>What I work with</p>
-        <h2 className={styles.sectionHeadText}>Skills.</h2>
+        <p className={styles.sectionSubText}>{t.skills.sub}</p>
+        <h2 className={styles.sectionHeadText}>{t.skills.head}</h2>
       </motion.div>
 
       <div ref={grid} className="mt-10 grid md:grid-cols-2 gap-5">
@@ -207,13 +219,13 @@ const Tech = () => {
             variants={fadeIn("up", "spring", (i % 2) * 0.12, 0.6)}
             className={`${styles.card} p-5 sm:p-6 ${i === 0 || i === 3 ? "md:col-span-2" : ""}`}
           >
-            <h3 className="text-white font-bold text-[17px]">{g.group}</h3>
+            <h3 className="text-white font-bold text-[17px]">{content.skillGroup(g.group)}</h3>
 
             {/* Placeholders: the 3D layer draws a ball on each (logo or tag) */}
             <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
               {[
-                ...g.logos.filter((slug) => ICONS[slug]).map((slug) => ({ key: slug, name: label(slug) })),
-                ...g.items.map((name) => ({ key: itemKey(name), name })),
+                ...g.logos.filter((slug) => ICONS[slug]).map((slug) => ({ key: slug, name: content.skillItem(label(slug)) })),
+                ...g.items.map((name) => ({ key: itemKey(name), name: content.skillItem(name) })),
               ].map(({ key, name }) => (
                 <li key={key} className="w-[68px] sm:w-[76px] flex flex-col items-center">
                   <div data-skill-anchor={key} className="w-14 h-14 sm:w-16 sm:h-16 rounded-full" title={name} />
@@ -228,7 +240,7 @@ const Tech = () => {
       </div>
 
       <Suspense fallback={null}>
-        <SkillLayer container={grid} icons={ICONS} />
+        <SkillLayer container={grid} icons={icons} />
       </Suspense>
     </>
   );

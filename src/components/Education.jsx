@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { education, languages, award, hobbies } from "../constants";
+import { useLanguage } from "../i18n";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 import { FeatureIcon } from "./icons/feature";
@@ -96,11 +96,13 @@ const SideCard = ({ title, icon, color, children, delay }) => (
   </motion.div>
 );
 
-const Education = () => (
+const Education = () => {
+  const { t, content: { education, languages, award, hobbies } } = useLanguage();
+  return (
   <>
     <motion.div variants={textVariant()}>
-      <p className={styles.sectionSubText}>Studies & recognition</p>
-      <h2 className={styles.sectionHeadText}>Education.</h2>
+      <p className={styles.sectionSubText}>{t.education.sub}</p>
+      <h2 className={styles.sectionHeadText}>{t.education.head}</h2>
     </motion.div>
 
     <div className="mt-12 grid lg:grid-cols-5 gap-10">
@@ -108,7 +110,7 @@ const Education = () => (
       <ol className="relative lg:col-span-3 flex flex-col gap-8">
         <div className="absolute left-6 sm:left-7 top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#a855f7] via-teal-400/70 to-sky-400/30" />
         {education.map((e, i) => (
-          <DegreeCard key={e.degree} e={e} index={i} />
+          <DegreeCard key={e.level} e={e} index={i} />
         ))}
       </ol>
 
@@ -121,14 +123,14 @@ const Education = () => (
         >
           <div className="relative overflow-hidden rounded-3xl bg-[#0d0b24]">
             <div className="relative">
-              <img src={award.image} alt="GB Tech Hackathon winners" loading="lazy" className="w-full aspect-[16/10] object-cover" />
+              <img src={award.image} alt={t.education.awardAlt} loading="lazy" className="w-full aspect-[16/10] object-cover" />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0d0b24] to-transparent" />
             </div>
             <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-amber-400 text-[#1a1203] text-[12px] font-bold px-3 py-1 shadow-lg shadow-amber-500/40">
-              <FeatureIcon name="trophy" size={14} /> 1st place
+              <FeatureIcon name="trophy" size={14} /> {t.education.first}
             </div>
             <div className="relative px-5 pb-5 pt-2">
-              <p className="text-[12px] uppercase tracking-[0.2em] text-amber-300 font-semibold">Award · {award.date}</p>
+              <p className="text-[12px] uppercase tracking-[0.2em] text-amber-300 font-semibold">{t.education.award} · {award.date}</p>
               <h3 className="mt-1 text-white font-bold text-[20px]">{award.title}</h3>
               <p className="text-secondary text-[14px]">{award.place}</p>
               <p className="mt-2 text-white-100 text-[14px]">{award.text}</p>
@@ -136,10 +138,10 @@ const Education = () => (
           </div>
         </motion.div>
 
-        <SideCard title="Languages" icon="language" color="#38bdf8" delay={0.2}>
+        <SideCard title={t.education.languages} icon="language" color="#38bdf8" delay={0.2}>
           <div className="space-y-4">
             {languages.map((l) => (
-              <div key={l.name}>
+              <div key={l.id}>
                 <div className="flex items-center justify-between text-[14px]">
                   <span className="text-white font-semibold">
                     <span className="mr-1.5">{l.flag}</span>
@@ -161,10 +163,10 @@ const Education = () => (
           </div>
         </SideCard>
 
-        <SideCard title="Interests" icon="mountain" color="#22c55e" delay={0.3}>
+        <SideCard title={t.education.interests} icon="mountain" color="#22c55e" delay={0.3}>
           <div className="grid grid-cols-3 gap-3">
             {hobbies.map((h) => (
-              <div key={h.name} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-center transition-colors hover:border-emerald-400/50">
+              <div key={h.icon} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-center transition-colors hover:border-emerald-400/50">
                 <div className="mx-auto w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
                   <FeatureIcon name={h.icon} size={20} />
                 </div>
@@ -176,6 +178,7 @@ const Education = () => (
       </div>
     </div>
   </>
-);
+  );
+};
 
 export default SectionWrapper(Education, "education");
