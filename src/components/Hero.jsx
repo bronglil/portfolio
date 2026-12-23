@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from
 
 import { styles } from "../styles";
 import WhenVisible from "./canvas/WhenVisible";
-import { profile, CV_URL, experiences } from "../constants";
+import { profile, CV_URL, CV_FILE_NAME, experiences } from "../constants";
 import { useLanguage } from "../i18n";
 
 const JourneyGlobe = lazy(() => import("./canvas/JourneyGlobe"));
@@ -95,7 +95,7 @@ const Hero = () => {
             <a href={CV_URL} target="_blank" rel="noreferrer" className={styles.btnPrimary}>
               {t.hero.viewCv} <ArrowIcon />
             </a>
-            <a href={CV_URL} download="Sajid_CV.pdf" className={styles.btnGhost}>
+            <a href={CV_URL} download={CV_FILE_NAME} className={styles.btnGhost}>
               <DownloadIcon /> {t.hero.download}
             </a>
           </div>

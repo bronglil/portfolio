@@ -27,7 +27,7 @@ export const navLinks = {
 export const services = {
   vision: {
     title: "IA et vision par ordinateur",
-    text: "Détection et suivi avec YOLO, classifieurs entraînés sur mesure, PyTorch et TensorFlow.",
+    text: "Détection avec YOLO, suivi multi-objets, OpenCV, PyTorch et TensorFlow.",
   },
   map: {
     title: "Développement SIG et QGIS",
@@ -48,10 +48,11 @@ export const experiences = {
   MHTC: {
     title: "Ingénieur logiciel (développement SIG / QGIS)",
     place: "Saint-Hélen, France · Sur site",
-    date: "03/2026 – aujourd'hui",
+    date: "08/2026 – aujourd'hui",
+    earlier: "Auparavant\u00a0: stagiaire en développement logiciel (stage de master), 03/2026 – 08/2026",
     points: [
       ["Extension d'enquête de stationnement D-TRO", "création d'une extension QGIS pour réaliser des enquêtes de stationnement destinées aux Digital Traffic Regulation Orders (D-TRO, arrêtés de circulation numériques) au Royaume-Uni."],
-      ["Outil de comptage de piétons et de véhicules", "création d'une application interne basée sur YOLO, entraînée sur mesure pour les véhicules utilitaires légers (LGV) et poids lourds (OGV), qui compte piétons, voitures, véhicules de marchandises, motos et vélos avec 89\u00a0% de précision."],
+      ["Outil de comptage du trafic par vidéo", "création d'une application interne basée sur la détection YOLO et le suivi multi-objets, qui compte voitures, camionnettes, véhicules de marchandises, bus, motos et vélos par type et par direction, avec un backend Python, FastAPI et OpenCV testé automatiquement sur des vidéos réelles."],
       ["Développement d'extensions QGIS", "développement et maintenance d'extensions QGIS avec Python et PyQt, compatibles avec plusieurs versions de QGIS et de Qt."],
       ["Environnements SIG conteneurisés", "mise en place d'environnements SIG sous Docker et gestion des flux de données géospatiales avec PostgreSQL/PostGIS."],
       ["Outils SIG open source", "extension et optimisation d'outils SIG open source pour la gestion des transports, avec automatisation du traitement et de l'analyse des données spatiales."],
@@ -101,11 +102,11 @@ export const education = {
 
 // by English project name
 export const projects = {
-  "Pedestrian & Vehicle Counting Tool": {
-    name: "Outil de comptage de piétons et de véhicules",
+  "Traffic Video Counting Tool": {
+    name: "Outil de comptage du trafic par vidéo",
     description:
-      "Application interne qui compte piétons, voitures, véhicules de marchandises, motos et vélos à partir de vidéos d'enquête, avec YOLO entraîné sur mesure pour les catégories britanniques LGV et OGV. 89\u00a0% de précision.",
-    tags: ["YOLO", "Python", "détection d'objets", "Docker"],
+      "Application interne qui compte voitures, camionnettes, véhicules de marchandises, bus, motos et vélos à partir de vidéos d'enquête, par type et par direction, avec la détection YOLO et le suivi multi-objets.",
+    tags: ["YOLO", "FastAPI", "OpenCV", "suivi d'objets", "Docker"],
   },
   "D-TRO Parking Survey Plugin": {
     name: "Extension d'enquête de stationnement D-TRO",
@@ -116,7 +117,7 @@ export const projects = {
     name: "Graphes de connaissances et LLM pour l'industrie 4.0/5.0",
     context: "Projet R&D de Master 2 · 2025–26",
     description:
-      "Combinaison de grands modèles de langage et de graphes de connaissances pour l'interopérabilité sémantique dans l'industrie intelligente.",
+      "Article de synthèse coécrit sur la combinaison de grands modèles de langage et de graphes de connaissances pour l'interopérabilité sémantique dans l'industrie intelligente.",
     tags: ["LLM", "graphes de connaissances", "web sémantique"],
   },
   "Knowledge Graph from Tolkien Gateway": {
@@ -188,6 +189,8 @@ export const skillItems = {
   "Semantic Web": ["Web sémantique"],
   "Neural Networks": ["Réseaux de neurones", "RN"],
   "Object Detection": ["Détection d'objets", "DO"],
+  "Object Tracking": ["Suivi d'objets", "SO"],
+  "LangChain (practice)": ["LangChain (pratique)", "LC"],
   "Digital Image Processing": ["Traitement d'images", "TI"],
   NLP: ["TAL (NLP)", "TAL"],
   LLMs: ["LLM", "LLM"],

@@ -65,6 +65,7 @@ const ExperienceCard = ({ experience, index, active, setRef }) => (
         </a>{" "}
         · <span className="font-normal">{experience.place}</span>
       </p>
+      {experience.earlier && <p className="mt-1 text-secondary text-[13px]">{experience.earlier}</p>}
       <ul className="mt-4 space-y-2">
         {experience.points.map(([lead, text]) => (
           <li key={lead} className="text-white-100/90 text-[14px] leading-[22px] pl-4 relative">

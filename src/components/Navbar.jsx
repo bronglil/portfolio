@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import { styles } from "../styles";
-import { CV_URL } from "../constants";
+import { CV_URL, CV_FILE_NAME } from "../constants";
 import { useLanguage } from "../i18n";
 import LanguageSwitch from "./LanguageSwitch";
 import { logo, menu, close } from "../assets";
@@ -72,7 +72,7 @@ const Navbar = () => {
             </li>
           ))}
           <li>
-            <a href={CV_URL} download="Sajid_CV.pdf" className={`${styles.btnPrimary} !px-4 !py-2 text-[15px]`}>
+            <a href={CV_URL} download={CV_FILE_NAME} className={`${styles.btnPrimary} !px-4 !py-2 text-[15px]`}>
               {t.nav.cv}
             </a>
           </li>
@@ -106,7 +106,7 @@ const Navbar = () => {
                 </li>
               ))}
               <li>
-                <a href={CV_URL} download="Sajid_CV.pdf" className={`${styles.btnPrimary} !px-4 !py-2 text-[15px]`}>
+                <a href={CV_URL} download={CV_FILE_NAME} className={`${styles.btnPrimary} !px-4 !py-2 text-[15px]`}>
                   {t.nav.cv}
                 </a>
               </li>
