@@ -327,3 +327,26 @@ body { background-color: rgb(var(--primary)); }
 .visit-tilt.is-front .visit-near { transform: translateZ(18px); }
 .visit-tilt.is-front .visit-mid { transform: translateZ(30px); }
 .visit-tilt.is-front .visit-far { transform: translateZ(50px); }
+
+/* The graduate on the Education timeline: legs and arms swing while walking. */
+.graduate :is(.leg, .arm) { transform-box: view-box; }
+.graduate .leg { transform-origin: 15px 27px; }
+.graduate .arm { transform-origin: 15px 16px; }
+.graduate.is-walking :is(.leg-front, .arm-back) { animation: stride 0.55s ease-in-out infinite alternate; }
+.graduate.is-walking :is(.leg-back, .arm-front) { animation: stride 0.55s ease-in-out infinite alternate-reverse; }
+
+@keyframes stride {
+  from { transform: rotate(-26deg); }
+  to { transform: rotate(26deg); }
+}
+.graduate .gown { transition: color 0.6s; }
+.graduate .twinkle { animation: twinkle 1.6s ease-in-out infinite; }
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.4); opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graduate .twinkle { animation: none; }
+}

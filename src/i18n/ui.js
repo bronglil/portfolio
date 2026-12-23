@@ -13,6 +13,7 @@ export const ui = {
       viewCv: "View CV",
       download: "Download",
       open: "Open to opportunities",
+      openMore: "Any kind of role where I can also learn something new.",
       portrait: "Portrait of Sajid",
       roleIntro: "Software &",
       roles: ["AI Engineer", "GIS Developer", "Full-Stack Developer"],
@@ -29,6 +30,7 @@ export const ui = {
       awardAlt: "GB Tech Hackathon winners",
       languages: "Languages",
       interests: "Interests",
+      knowledge: "Knowledge",
     },
     projects: {
       sub: "My work",
@@ -72,6 +74,7 @@ export const ui = {
       viewCv: "Voir le CV",
       download: "Télécharger",
       open: "À l'écoute d'opportunités",
+      openMore: "Tout type de poste où je peux aussi apprendre quelque chose de nouveau.",
       portrait: "Portrait de Sajid",
       roleIntro: "Ingénieur logiciel &",
       roles: ["Ingénieur IA", "Développeur SIG", "Développeur Full-Stack"],
@@ -88,6 +91,7 @@ export const ui = {
       awardAlt: "Vainqueurs du GB Tech Hackathon",
       languages: "Langues",
       interests: "Centres d'intérêt",
+      knowledge: "Connaissances",
     },
     projects: {
       sub: "Mes réalisations",

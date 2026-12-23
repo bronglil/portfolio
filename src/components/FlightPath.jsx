@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { useEffect } from "react";
+import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
+
+import useTimelineScroll from "../utils/useTimelineScroll";
 
 // The line of the Experience timeline, with an aeroplane that flies along it
 // from logo to logo as the page scrolls. It keeps level with the middle of the
@@ -9,45 +11,18 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 const LOGO_CENTRE = 28; // from the top of a card to the middle of its logo
 
 const FlightPath = ({ cards }) => {
-  const box = useRef(null);
   const reducedMotion = useReducedMotion();
-  const [route, setRoute] = useState({ start: LOGO_CENTRE, length: 0 });
-  const target = useMotionValue(0); // pixels flown from the first logo
-  const flown = useSpring(target, { stiffness: 120, damping: 24 });
-  const heading = useMotionValue(180); // the icon points up: 180 is down
-  const rotate = useSpring(heading, { stiffness: 160, damping: 20 });
-  const trail = useTransform(flown, (v) => (route.length ? Math.min(1, Math.max(0, v / route.length)) : 0));
+  const { box, travelled, start, length, down } = useTimelineScroll(cards, LOGO_CENTRE);
+  const flown = useSpring(travelled, { stiffness: 120, damping: 24 });
+  const trail = useTransform(flown, (v) => (length ? Math.min(1, Math.max(0, v / length)) : 0));
+  const rotate = useSpring(180, { stiffness: 160, damping: 20 }); // the icon points up: 180 is down
 
   useEffect(() => {
-    const timeline = box.current.parentElement;
-    let last = 0;
-    const update = () => {
-      const stops = cards.current.filter(Boolean).map((c) => c.offsetTop + LOGO_CENTRE);
-      if (!stops.length) return;
-      const start = stops[0];
-      const length = stops[stops.length - 1] - start;
-      setRoute((r) => (r.start === start && r.length === length ? r : { start, length }));
-      const middle = window.innerHeight / 2 - timeline.getBoundingClientRect().top - start;
-      const next = Math.min(length, Math.max(0, middle));
-      if (Math.abs(next - last) > 1) heading.set(next > last ? 180 : 0);
-      last = next;
-      target.set(next);
-    };
-    update();
-    // the cards change height with the language and the width of the page
-    const resize = new ResizeObserver(update);
-    resize.observe(timeline);
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      resize.disconnect();
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [cards, heading, target]);
+    rotate.set(down ? 180 : 0);
+  }, [down, rotate]);
 
   return (
-    <div ref={box} aria-hidden="true" className="pointer-events-none absolute left-0 w-12" style={{ top: route.start, height: route.length }}>
+    <div ref={box} aria-hidden="true" className="pointer-events-none absolute left-0 w-12" style={{ top: start, height: length }}>
       <div className="absolute left-[23px] inset-y-0 border-l-2 border-dashed border-ink/20" />
       <motion.div
         className="absolute left-[23px] inset-y-0 w-[2px] origin-top bg-gradient-to-b from-[#915EFF] to-teal-400"

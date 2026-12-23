@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
 import { styles } from "../styles";
 import WhenVisible from "./canvas/WhenVisible";
@@ -54,7 +54,26 @@ const Hero = () => {
   const rotX = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 120, damping: 18 });
   const glowX = useSpring(useTransform(mx, [-0.5, 0.5], [-30, 30]), { stiffness: 80, damping: 20 });
 
+  // The glowing circle floats after the cursor, behind the text. Over a link or
+  // button it waits where it is, and it goes home when the cursor leaves.
+  const orb = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const orbX = useSpring(0, { stiffness: 70, damping: 16 });
+  const orbY = useSpring(0, { stiffness: 70, damping: 16 });
+  const followCursor = (e) => {
+    if (reducedMotion || e.target.closest("a, button")) return;
+    const section = e.currentTarget.getBoundingClientRect();
+    const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = orb.current;
+    orbX.set(e.clientX - section.left - offsetLeft - offsetWidth / 2);
+    orbY.set(e.clientY - section.top - offsetTop - offsetHeight / 2);
+  };
+  const orbHome = () => {
+    orbX.set(0);
+    orbY.set(0);
+  };
+
   const onMove = (e) => {
+    followCursor(e);
     mx.set(e.clientX / window.innerWidth - 0.5);
     my.set(e.clientY / window.innerHeight - 0.5);
   };
@@ -63,17 +82,19 @@ const Hero = () => {
     <section
       id="top"
       onMouseMove={onMove}
+      onMouseLeave={orbHome}
       className="relative w-full min-h-[100svh] overflow-hidden"
     >
       {/* Background glows */}
       <div className="pointer-events-none absolute -top-40 -left-40 w-[420px] h-[420px] rounded-full bg-[#915EFF]/20 blur-[120px]" />
       <div className="pointer-events-none absolute top-1/3 -right-40 w-[380px] h-[380px] rounded-full bg-teal-400/15 blur-[120px]" />
-      <motion.div
-        aria-hidden
-        animate={{ y: [0, -18, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-[22%] right-[12%] w-10 h-10 rounded-full bg-[#d8b4fe] shadow-[0_0_40px_10px_rgba(216,180,254,0.45)] hidden lg:block"
-      />
+      <motion.div ref={orb} aria-hidden style={{ x: orbX, y: orbY }} className="pointer-events-none absolute top-[22%] right-[12%] w-10 h-10 hidden lg:block">
+        <motion.div
+          animate={{ y: [0, -18, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="w-full h-full rounded-full bg-[#d8b4fe] shadow-[0_0_40px_10px_rgba(216,180,254,0.45)]"
+        />
+      </motion.div>
 
       <div className={`relative max-w-7xl mx-auto ${styles.paddingX} min-h-[100svh] pt-28 lg:pt-0 flex flex-col lg:flex-row lg:items-center`}>
         {/* Left: name */}
@@ -99,10 +120,13 @@ const Hero = () => {
               <DownloadIcon /> {t.hero.download}
             </a>
           </div>
-          <p className="mt-5 inline-flex items-center gap-2 text-[13px] text-white-100/80">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            {t.hero.open} · {content.profile.location}
-          </p>
+          <div className="mt-5 flex items-start gap-2 text-[13px] leading-[20px] text-white-100/80">
+            <span className="mt-[6px] w-2 h-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+            <div>
+              <p>{t.hero.open} · {content.profile.location}</p>
+              <p className="text-secondary">{t.hero.openMore}</p>
+            </div>
+          </div>
         </motion.div>
 
         {/* Centre: portrait */}
