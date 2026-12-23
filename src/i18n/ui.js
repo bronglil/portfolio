@@ -18,7 +18,7 @@ export const ui = {
       degree: "MSc AI & IoT · École des Mines & Université Jean Monnet",
       resume: "RESUME",
     },
-    about: { sub: "Introduction", head: "Overview." },
+    about: { sub: "Introduction", head: "Overview.", visit: "What I do", previous: "Previous card", next: "Next card", hint: "Drag, swipe or pick a card to look around." },
     work: { sub: "Pakistan → United States → France", head: "Work Experience." },
     education: {
       sub: "Studies & recognition",
@@ -76,7 +76,7 @@ export const ui = {
       degree: "Master IA et IoT · École des Mines et Université Jean Monnet",
       resume: "MON CV",
     },
-    about: { sub: "Introduction", head: "Présentation." },
+    about: { sub: "Introduction", head: "Présentation.", visit: "Ce que je fais", previous: "Carte précédente", next: "Carte suivante", hint: "Faites glisser ou choisissez une carte pour explorer." },
     work: { sub: "Pakistan → États-Unis → France", head: "Expérience." },
     education: {
       sub: "Études et distinctions",

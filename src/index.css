@@ -256,3 +256,19 @@
 @media (prefers-reduced-motion: reduce) {
   .flag-cloth { animation: none; }
 }
+
+/* Overview cards on the 3D ring: the card tilts with the mouse (--rx, --ry)
+   and, while it is in front, its parts float above it at different depths. */
+.visit-tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.visit-tilt .visit-layers { transform-style: preserve-3d; }
+.visit-tilt :is(.visit-near, .visit-mid, .visit-far) {
+  transform: translateZ(0);
+  transition: transform 0.6s ease-out;
+}
+.visit-tilt.is-front .visit-near { transform: translateZ(18px); }
+.visit-tilt.is-front .visit-mid { transform: translateZ(30px); }
+.visit-tilt.is-front .visit-far { transform: translateZ(50px); }
