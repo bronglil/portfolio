@@ -69,7 +69,7 @@ export const services = [
 
 export const experiences = [
   {
-    title: "Software Engineer (GIS / QGIS Development)",
+    title: "Software & AI Engineer",
     company_name: "MHTC",
     url: "https://www.mhtc.co.uk/",
     place: "Saint-Hélen, France · On-site",

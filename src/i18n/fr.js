@@ -46,7 +46,7 @@ export const services = {
 // by company_name
 export const experiences = {
   MHTC: {
-    title: "Ingénieur logiciel (développement SIG / QGIS)",
+    title: "Ingénieur logiciel et IA",
     place: "Saint-Hélen, France · Sur site",
     date: "08/2026 – aujourd'hui",
     earlier: "Auparavant\u00a0: stagiaire en développement logiciel (stage de master), 03/2026 – 08/2026",
