@@ -66,14 +66,14 @@ const Navbar = () => {
           </p>
         </a>
 
-        <ul className="list-none hidden lg:flex flex-row items-center gap-4 xl:gap-6">
+        <ul className="list-none hidden lg:flex flex-row items-center gap-3 xl:gap-4 2xl:gap-6">
           {navLinks.map((nav) => (
-            <li key={nav.id} className={`${linkClass(nav.id)} text-[16px] font-medium`}>
+            <li key={nav.id} className={`${linkClass(nav.id)} text-[14px] xl:text-[15px] 2xl:text-[16px] font-medium whitespace-nowrap`}>
               <a href={`#${nav.id}`}>{nav.title}</a>
             </li>
           ))}
           <li>
-            <a href={CV_URL} download={CV_FILE_NAME} className={`${styles.btnPrimary} !px-4 !py-2 text-[15px]`}>
+            <a href={CV_URL} download={CV_FILE_NAME} className={`${styles.btnPrimary} !px-3 xl:!px-4 !py-2 text-[14px] xl:text-[15px] whitespace-nowrap`}>
               {t.nav.cv}
             </a>
           </li>

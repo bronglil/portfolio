@@ -120,10 +120,13 @@ const Hero = () => {
               <DownloadIcon /> {t.hero.download}
             </a>
           </div>
-          <p className="mt-5 inline-flex items-center gap-2 text-[13px] text-white-100/80">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            {t.hero.open} · {content.profile.location}
-          </p>
+          <div className="mt-5 flex items-start gap-2 text-[13px] leading-[20px] text-white-100/80">
+            <span className="mt-[6px] w-2 h-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+            <div>
+              <p>{t.hero.open} · {content.profile.location}</p>
+              <p className="text-secondary">{t.hero.openMore}</p>
+            </div>
+          </div>
         </motion.div>
 
         {/* Centre: portrait */}
