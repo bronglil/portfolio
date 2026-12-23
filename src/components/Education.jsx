@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
@@ -5,6 +6,7 @@ import { useLanguage } from "../i18n";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 import { FeatureIcon } from "./icons/feature";
+import GraduateWalk from "./GraduateWalk";
 
 // Colours per degree, newest first: violet, teal, sky.
 const DEGREE_COLOURS = ["#a855f7", "#14b8a6", "#38bdf8"];
@@ -18,10 +20,10 @@ const Chip = ({ children, color }) => (
   </span>
 );
 
-const DegreeCard = ({ e, index }) => {
+const DegreeCard = ({ e, index, setRef }) => {
   const color = DEGREE_COLOURS[index % DEGREE_COLOURS.length];
   return (
-    <motion.li variants={fadeIn("up", "spring", index * 0.15, 0.7)} className="relative pl-16 sm:pl-20">
+    <motion.li ref={setRef} variants={fadeIn("up", "spring", index * 0.15, 0.7)} className="relative pl-16 sm:pl-20">
       {/* timeline node: graduation cap */}
       <div
         className="absolute left-0 top-2 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-white"
@@ -98,6 +100,7 @@ const SideCard = ({ title, icon, color, children, delay }) => (
 
 const Education = () => {
   const { t, content: { education, languages, award, hobbies } } = useLanguage();
+  const degrees = useRef([]);
   return (
   <>
     <motion.div variants={textVariant()}>
@@ -105,12 +108,13 @@ const Education = () => {
       <h2 className={styles.sectionHeadText}>{t.education.head}</h2>
     </motion.div>
 
-    <div className="mt-12 grid lg:grid-cols-5 gap-10">
+    <div className="mt-20 grid lg:grid-cols-5 gap-10">
       {/* Degrees timeline */}
       <ol className="relative lg:col-span-3 flex flex-col gap-8">
         <div className="absolute left-6 sm:left-7 top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#a855f7] via-teal-400/70 to-sky-400/30" />
+        <GraduateWalk degrees={degrees} colours={DEGREE_COLOURS} />
         {education.map((e, i) => (
-          <DegreeCard key={e.level} e={e} index={i} />
+          <DegreeCard key={e.level} e={e} index={i} setRef={(el) => (degrees.current[i] = el)} />
         ))}
       </ol>
 
